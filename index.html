@@ -1,447 +1,544 @@
-<!DOCTYPE html>
-
-<html class="light" lang="pt-BR"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>AIBusinessBot | Enterprise Intelligence</title>
-<!-- Google Fonts: Geist & Material Symbols -->
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@100..800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            "colors": {
-                    "inverse-primary": "#c3c0ff",
-                    "primary-fixed-dim": "#c3c0ff",
-                    "on-tertiary-fixed-variant": "#005236",
-                    "surface-bright": "#f8f9ff",
-                    "on-tertiary-fixed": "#002113",
-                    "secondary-container": "#dae2fd",
-                    "tertiary-container": "#006e4b",
-                    "tertiary": "#005338",
-                    "on-surface": "#0b1c30",
-                    "on-error-container": "#93000a",
-                    "error": "#ba1a1a",
-                    "surface-container-highest": "#d3e4fe",
-                    "on-error": "#ffffff",
-                    "on-tertiary": "#ffffff",
-                    "tertiary-fixed": "#6ffbbe",
-                    "inverse-on-surface": "#eaf1ff",
-                    "on-secondary-fixed-variant": "#3f465c",
-                    "secondary-fixed-dim": "#bec6e0",
-                    "secondary-fixed": "#dae2fd",
-                    "outline": "#777587",
-                    "tertiary-fixed-dim": "#4edea3",
-                    "surface-container-high": "#dce9ff",
-                    "on-tertiary-container": "#67f4b7",
-                    "on-primary-container": "#dad7ff",
-                    "primary-container": "#4f46e5",
-                    "on-surface-variant": "#464555",
-                    "surface-container": "#e5eeff",
-                    "surface-container-low": "#eff4ff",
-                    "primary-fixed": "#e2dfff",
-                    "on-background": "#0b1c30",
-                    "secondary": "#565e74",
-                    "primary": "#3525cd",
-                    "surface": "#f8f9ff",
-                    "error-container": "#ffdad6",
-                    "surface-dim": "#cbdbf5",
-                    "background": "#f8f9ff",
-                    "on-secondary-fixed": "#131b2e",
-                    "on-primary-fixed": "#0f0069",
-                    "on-primary-fixed-variant": "#3323cc",
-                    "surface-tint": "#4d44e3",
-                    "inverse-surface": "#213145",
-                    "on-secondary-container": "#5c647a",
-                    "surface-container-lowest": "#ffffff",
-                    "on-secondary": "#ffffff",
-                    "on-primary": "#ffffff",
-                    "surface-variant": "#d3e4fe",
-                    "outline-variant": "#c7c4d8"
-            },
-            "borderRadius": {
-                    "DEFAULT": "0.25rem",
-                    "lg": "0.5rem",
-                    "xl": "0.75rem",
-                    "full": "9999px"
-            },
-            "spacing": {
-                    "gutter": "24px",
-                    "container-max": "1440px",
-                    "margin-desktop": "32px",
-                    "margin-mobile": "16px",
-                    "sidebar-width": "280px",
-                    "base-unit": "4px"
-            },
-            "fontFamily": {
-                    "mono-code": ["JetBrains Mono"],
-                    "label-md": ["Geist"],
-                    "headline-md": ["Geist"],
-                    "body-sm": ["Geist"],
-                    "display-lg": ["Geist"],
-                    "display-lg-mobile": ["Geist"],
-                    "body-base": ["Geist"]
-            },
-            "fontSize": {
-                    "mono-code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
-                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
-                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
-                    "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
-                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
-                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
-                    "body-base": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}]
-            }
-          },
-        },
-      }
-    </script>
-<style>
-        body { background-color: #F8FAFC; font-family: 'Geist', sans-serif; }
-        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(226, 232, 240, 0.8); }
-        .hero-gradient { background: radial-gradient(circle at top right, rgba(79, 70, 229, 0.08), transparent), radial-gradient(circle at bottom left, rgba(79, 70, 229, 0.05), transparent); }
-    </style>
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIBusinessBot PRO | Inteligência Institucional</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7f7b21d9e997b938===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sidebar-bg': '#0F172A',
+        'sidebar-surface': '#1E293B',
+        'sidebar-text': '#94A3B8',
+        'sidebar-active': '#FFFFFF',
+        'success': '#006E4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#004730',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'primary': '#002B92',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#003EC7',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#4E5B92',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DDE1FF',
+        'on-secondary-container': '#1E2D61',
+        'tertiary': '#005338',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#006E4B',
+        'on-tertiary-container': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FBF8FF',
+        'on-background': '#1A1B23',
+        'surface': '#FBF8FF',
+        'surface-dim': '#D9D9E4',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F2FE',
+        'surface-container': '#EDEDF8',
+        'surface-container-high': '#E8E7F3',
+        'surface-container-highest': '#E2E1ED',
+        'on-surface': '#1A1B23',
+        'surface-variant': '#E0E1F3',
+        'on-surface-variant': '#434654',
+        'outline': '#747686',
+        'outline-variant': '#C4C5D7',
+        'inverse-surface': '#0F172A',
+        'inverse-on-surface': '#F0F0FB',
+        'inverse-primary': '#B7C4FF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-base': ['15px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '0.05em', fontWeight: '600' }],
+        'mono-code': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
 </head>
-<body class="text-on-background">
-<!-- TopNavBar -->
-<nav class="fixed top-0 w-full z-[100] bg-surface/80 backdrop-blur-md border-b border-outline-variant">
-<div class="max-w-container-max mx-auto px-margin-desktop h-16 flex items-center justify-between">
-<div class="flex items-center gap-8">
-<span class="font-headline-md text-headline-md font-bold text-on-surface">AIBusinessBot</span>
-<div class="hidden md:flex items-center gap-6">
-<a class="font-body-base text-body-base text-on-surface-variant hover:text-primary transition-colors" href="#features">Features</a>
-<a class="font-body-base text-body-base text-on-surface-variant hover:text-primary transition-colors" href="#solutions">Solutions</a>
-<a class="font-body-base text-body-base text-on-surface-variant hover:text-primary transition-colors" href="#pricing">Pricing</a>
-</div>
-</div>
-<div class="flex items-center gap-4">
-<button class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-surface-container rounded-full transition-colors">search</button>
-<button class="hidden md:flex font-label-md text-label-md px-6 py-2.5 rounded-lg border border-outline text-on-surface-variant hover:bg-surface-container transition-all">Sign In</button>
-<button class="font-label-md text-label-md px-6 py-2.5 rounded-lg bg-primary-container text-white shadow-sm hover:opacity-90 transition-all active:scale-[0.98]">Get Started</button>
-</div>
-</div>
-</nav>
-<main class="pt-16">
-<!-- Hero Section -->
-<section class="relative overflow-hidden pt-24 pb-32 hero-gradient">
-<div class="max-w-container-max mx-auto px-margin-desktop grid lg:grid-cols-2 gap-16 items-center">
-<div class="z-10">
-<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary mb-6">
-<span class="material-symbols-outlined text-[18px]">bolt</span>
-<span class="font-label-md text-label-md uppercase tracking-wider">Enterprise Tier 2.0</span>
-</div>
-<h1 class="font-display-lg text-display-lg mb-6 leading-tight">
-                        Revolutionize your business with <span class="text-primary">Institutional Intelligence.</span>
-</h1>
-<p class="font-body-base text-body-base text-on-surface-variant mb-10 max-w-xl">
-                        AIBusinessBot transforms complex enterprise data into actionable sales strategies, automated precision customer service, and seamless lead generation. Built for modern decision-makers.
-                    </p>
-<div class="flex flex-col sm:flex-row gap-4">
-<button class="font-label-md text-label-md px-8 py-4 rounded-xl bg-primary-container text-white shadow-lg hover:shadow-primary/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
-                            Deploy Enterprise AI
-                            <span class="material-symbols-outlined">arrow_forward</span>
-</button>
-<button class="font-label-md text-label-md px-8 py-4 rounded-xl border border-outline text-on-surface-variant hover:bg-white transition-all flex items-center justify-center gap-2">
-                            View Live Demo
-                        </button>
-</div>
-</div>
-<div class="relative lg:h-[600px] flex items-center justify-center">
-<div class="absolute inset-0 bg-primary/5 rounded-full blur-[100px]"></div>
-<div class="relative w-full aspect-square max-w-[500px] glass-card rounded-3xl p-8 shadow-2xl animate-float">
-<img alt="AI Visualization" class="w-full h-full object-cover rounded-2xl grayscale contrast-125 opacity-90 mix-blend-multiply" data-alt="A sophisticated abstract 3D visualization of neural networks and data streams flowing through a crystalline structure. The aesthetic is clean and corporate, utilizing a palette of deep indigo, slate grey, and crisp white. High-key lighting creates soft highlights and subtle shadows, reflecting a professional and authoritative light-mode atmosphere. The composition is centered and modern, evoking the feeling of powerful business intelligence software." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDI7IkrvDFtHXIkZS51g029Z-NykCRrjdT7FJWF8XWislwnlWzEon2MAc1hqgMdwIxLBfqFu5rMYFpn05L5r_BpNkUubYRt9vkOR_CEYJR0E2pRz01SdKzHAKDAOut7UG6h6tE63EqMht-kp-NUSGVPCmTzQ0rUjWBnuY5E828bETp6arRG7uYr3gv-6QTACEkiPwNhGRuHhdLFT6jNUuRmV2bXANHO8KplGf9a90Xzo4VaJ8TJqh_IMw"/>
-<div class="absolute -bottom-6 -left-6 glass-card p-6 rounded-2xl shadow-xl flex items-center gap-4 animate-bounce-slow">
-<div class="w-12 h-12 rounded-full bg-tertiary-container flex items-center justify-center text-white">
-<span class="material-symbols-outlined">trending_up</span>
-</div>
-<div>
-<p class="font-label-md text-label-md text-on-surface-variant">Efficiency Gain</p>
-<p class="font-headline-md text-headline-md text-on-surface">+142%</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Feature Bento Grid -->
-<section class="py-24 bg-white" id="features">
-<div class="max-w-container-max mx-auto px-margin-desktop">
-<div class="text-center mb-16">
-<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-4">Institutional Intelligence</h2>
-<p class="font-body-base text-body-base text-on-surface-variant max-w-2xl mx-auto">Our multi-agent system handles every facet of your business operations with autonomous precision.</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-<!-- Feature 1 -->
-<div class="group p-8 rounded-3xl bg-surface-container-low border border-outline-variant hover:border-primary/30 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5">
-<div class="w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center text-primary mb-8 group-hover:scale-110 transition-transform">
-<span class="material-symbols-outlined text-3xl">insights</span>
-</div>
-<h3 class="font-headline-md text-headline-md mb-4">Sales Strategies</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-                            Autonomous agents analyze market trends and internal performance to generate high-conversion sales playbooks tailored to your industry.
-                        </p>
-</div>
-<!-- Feature 2: Highlit/Center -->
-<div class="group p-8 rounded-3xl bg-inverse-surface text-white border border-transparent transition-all duration-300 shadow-2xl relative overflow-hidden">
-<div class="absolute top-0 right-0 p-8 opacity-10">
-<span class="material-symbols-outlined text-9xl">auto_awesome</span>
-</div>
-<div class="w-14 h-14 rounded-2xl bg-primary-container flex items-center justify-center text-white mb-8 group-hover:scale-110 transition-transform">
-<span class="material-symbols-outlined text-3xl">hub</span>
-</div>
-<h3 class="font-headline-md text-headline-md mb-4">Automated Responses</h3>
-<p class="font-body-sm text-body-sm text-slate-300 leading-relaxed mb-6">
-                            Deploy AI that understands context, tone, and technical nuances. Reduce support latency to near-zero while maintaining an executive brand voice.
-                        </p>
-<ul class="space-y-3">
-<li class="flex items-center gap-2 font-label-md text-label-md text-primary-fixed-dim">
-<span class="material-symbols-outlined text-sm">check_circle</span> 24/7 Contextual Support
-                            </li>
-<li class="flex items-center gap-2 font-label-md text-label-md text-primary-fixed-dim">
-<span class="material-symbols-outlined text-sm">check_circle</span> Multilingual Fluency
-                            </li>
-</ul>
-</div>
-<!-- Feature 3 -->
-<div class="group p-8 rounded-3xl bg-surface-container-low border border-outline-variant hover:border-primary/30 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5">
-<div class="w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center text-primary mb-8 group-hover:scale-110 transition-transform">
-<span class="material-symbols-outlined text-3xl">person_add</span>
-</div>
-<h3 class="font-headline-md text-headline-md mb-4">Lead Capture</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-                            Proactive identification and qualification of high-intent prospects across multiple digital channels, integrated directly into your CRM.
-                        </p>
-</div>
-</div>
-</div>
-</section>
-<!-- Interactive AI Preview -->
-<section class="py-24 hero-gradient relative">
-<div class="max-w-container-max mx-auto px-margin-desktop">
-<div class="glass-card rounded-[40px] p-12 lg:p-20 grid lg:grid-cols-2 gap-16 items-center shadow-2xl">
-<div>
-<h2 class="font-display-lg text-display-lg mb-8">Ready to evolve your operations?</h2>
-<div class="space-y-8">
-<div class="flex gap-6">
-<div class="shrink-0 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-<span class="material-symbols-outlined">dataset</span>
-</div>
-<div>
-<h4 class="font-body-base text-body-base font-bold mb-1">Knowledge Integration</h4>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Securely ingest your proprietary docs, wikis, and databases for private AI training.</p>
-</div>
-</div>
-<div class="flex gap-6">
-<div class="shrink-0 w-12 h-12 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary">
-<span class="material-symbols-outlined">shield</span>
-</div>
-<div>
-<h4 class="font-body-base text-body-base font-bold mb-1">Enterprise-Grade Security</h4>
-<p class="font-body-sm text-body-sm text-on-surface-variant">SOC2 compliant, end-to-end encryption, and dedicated VPC deployments.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="bg-inverse-surface rounded-3xl p-1 shadow-2xl">
-<div class="bg-slate-900 rounded-[22px] overflow-hidden">
-<div class="p-4 border-b border-slate-800 flex items-center gap-3">
-<div class="flex gap-1.5">
-<div class="w-3 h-3 rounded-full bg-red-500/30"></div>
-<div class="w-3 h-3 rounded-full bg-amber-500/30"></div>
-<div class="w-3 h-3 rounded-full bg-emerald-500/30"></div>
-</div>
-<span class="font-mono-code text-mono-code text-slate-500 ml-4">aibusinessbot_v2.terminal</span>
-</div>
-<div class="p-8 font-mono-code text-mono-code text-slate-300 space-y-4">
-<p class="text-emerald-400"># Initializing Corporate Multi-Agent...</p>
-<p>> Analysis of Q3 Sales Funnel complete.</p>
-<p>> Recommendation: Deploy "Rapid-Response" agent for LinkedIn leads.</p>
-<p class="text-primary-fixed-dim">> Status: Active | Latency: 42ms</p>
-<div class="h-4 w-1 bg-white animate-pulse"></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Pricing Tiers -->
-<section class="py-32 bg-white" id="pricing">
-<div class="max-w-container-max mx-auto px-margin-desktop">
-<div class="text-center mb-20">
-<h2 class="font-display-lg text-display-lg mb-4">Scalable Intelligence</h2>
-<p class="font-body-base text-body-base text-on-surface-variant">Choose the plan that fits your organizational scale.</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-<!-- Starter -->
-<div class="flex flex-col p-10 rounded-[32px] bg-surface border border-outline-variant hover:shadow-lg transition-all">
-<span class="font-label-md text-label-md text-on-surface-variant mb-4 uppercase tracking-widest">Starter</span>
-<div class="mb-8">
-<span class="text-4xl font-bold">$199</span>
-<span class="text-on-surface-variant">/mo</span>
-</div>
-<ul class="flex-grow space-y-4 mb-10">
-<li class="flex items-center gap-3 font-body-sm text-body-sm text-on-surface-variant">
-<span class="material-symbols-outlined text-primary text-[20px]">check</span> 1 Core Agent
-                            </li>
-<li class="flex items-center gap-3 font-body-sm text-body-sm text-on-surface-variant">
-<span class="material-symbols-outlined text-primary text-[20px]">check</span> 5,000 Interactions/mo
-                            </li>
-<li class="flex items-center gap-3 font-body-sm text-body-sm text-on-surface-variant">
-<span class="material-symbols-outlined text-primary text-[20px]">check</span> Basic CRM Export
-                            </li>
-</ul>
-<button class="w-full py-4 rounded-xl border border-outline text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors">Start Free Trial</button>
-</div>
-<!-- Enterprise (Pro) -->
-<div class="flex flex-col p-10 rounded-[32px] bg-primary-container text-white shadow-2xl relative overflow-hidden scale-105 z-10">
-<div class="absolute top-0 right-0 px-6 py-2 bg-emerald-500 font-label-md text-label-md rounded-bl-xl">POPULAR</div>
-<span class="font-label-md text-label-md text-primary-fixed mb-4 uppercase tracking-widest">Enterprise</span>
-<div class="mb-8">
-<span class="text-4xl font-bold">$999</span>
-<span class="text-primary-fixed">/mo</span>
-</div>
-<ul class="flex-grow space-y-4 mb-10">
-<li class="flex items-center gap-3 font-body-sm text-body-sm">
-<span class="material-symbols-outlined text-emerald-400 text-[20px]">verified</span> Unlimited Core Agents
-                            </li>
-<li class="flex items-center gap-3 font-body-sm text-body-sm">
-<span class="material-symbols-outlined text-emerald-400 text-[20px]">verified</span> Unlimited Interactions
-                            </li>
-<li class="flex items-center gap-3 font-body-sm text-body-sm">
-<span class="material-symbols-outlined text-emerald-400 text-[20px]">verified</span> Full API Integration
-                            </li>
-<li class="flex items-center gap-3 font-body-sm text-body-sm">
-<span class="material-symbols-outlined text-emerald-400 text-[20px]">verified</span> Custom Knowledge Base
-                            </li>
-</ul>
-<button class="w-full py-4 rounded-xl bg-white text-primary-container font-label-md text-label-md shadow-xl hover:scale-[1.02] transition-all">Get Pro Version</button>
-</div>
-<!-- Custom -->
-<div class="flex flex-col p-10 rounded-[32px] bg-surface border border-outline-variant hover:shadow-lg transition-all">
-<span class="font-label-md text-label-md text-on-surface-variant mb-4 uppercase tracking-widest">Custom</span>
-<div class="mb-8">
-<span class="text-4xl font-bold">Talk to Sales</span>
-</div>
-<ul class="flex-grow space-y-4 mb-10">
-<li class="flex items-center gap-3 font-body-sm text-body-sm text-on-surface-variant">
-<span class="material-symbols-outlined text-primary text-[20px]">check</span> Dedicated Infrastructure
-                            </li>
-<li class="flex items-center gap-3 font-body-sm text-body-sm text-on-surface-variant">
-<span class="material-symbols-outlined text-primary text-[20px]">check</span> 24/7 Priority Support
-                            </li>
-<li class="flex items-center gap-3 font-body-sm text-body-sm text-on-surface-variant">
-<span class="material-symbols-outlined text-primary text-[20px]">check</span> Custom Model Training
-                            </li>
-</ul>
-<button class="w-full py-4 rounded-xl border border-outline text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors">Contact Enterprise</button>
-</div>
-</div>
-</div>
-</section>
-</main>
-<!-- Footer -->
-<footer class="bg-inverse-surface text-white pt-24 pb-12">
-<div class="max-w-container-max mx-auto px-margin-desktop">
-<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
-<div class="col-span-1 md:col-span-1">
-<h3 class="font-headline-md text-headline-md font-bold mb-6">AIBusinessBot</h3>
-<p class="font-body-sm text-body-sm text-slate-400 mb-8 max-w-xs">
-                        Defining the future of corporate efficiency through autonomous multi-agent systems.
-                    </p>
-<div class="flex gap-4">
-<a class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors" href="#">
-<span class="material-symbols-outlined text-[18px]">public</span>
-</a>
-<a class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors" href="#">
-<span class="material-symbols-outlined text-[18px]">groups</span>
-</a>
-</div>
-</div>
-<div>
-<h4 class="font-label-md text-label-md mb-6 text-slate-500 uppercase tracking-widest">Product</h4>
-<ul class="space-y-4 font-body-sm text-body-sm text-slate-300">
-<li><a class="hover:text-white transition-colors" href="#">Enterprise Agents</a></li>
-<li><a class="hover:text-white transition-colors" href="#">Sales Pipeline</a></li>
-<li><a class="hover:text-white transition-colors" href="#">Integrations</a></li>
-<li><a class="hover:text-white transition-colors" href="#">Security</a></li>
-</ul>
-</div>
-<div>
-<h4 class="font-label-md text-label-md mb-6 text-slate-500 uppercase tracking-widest">Company</h4>
-<ul class="space-y-4 font-body-sm text-body-sm text-slate-300">
-<li><a class="hover:text-white transition-colors" href="#">About Us</a></li>
-<li><a class="hover:text-white transition-colors" href="#">Careers</a></li>
-<li><a class="hover:text-white transition-colors" href="#">Privacy</a></li>
-<li><a class="hover:text-white transition-colors" href="#">Terms</a></li>
-</ul>
-</div>
-<div class="bg-slate-800/50 p-8 rounded-3xl">
-<h4 class="font-label-md text-label-md mb-4 text-white uppercase tracking-widest">Newsletter</h4>
-<p class="font-body-sm text-body-sm text-slate-400 mb-6">Intelligence updates delivered to your inbox.</p>
-<div class="relative">
-<input class="w-full bg-slate-900 border-none rounded-xl py-3 px-4 text-white focus:ring-2 focus:ring-primary" placeholder="work@email.com" type="email"/>
-<button class="absolute right-2 top-2 material-symbols-outlined text-primary">send</button>
-</div>
-</div>
-</div>
-<div class="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
-<p class="font-body-sm text-body-sm text-slate-500">© 2024 AIBusinessBot. All rights reserved.</p>
-<div class="flex items-center gap-6">
-<span class="font-label-md text-label-md text-slate-500 flex items-center gap-2">
-<span class="w-2 h-2 rounded-full bg-emerald-500"></span> System Operational
-                    </span>
-</div>
-</div>
-</div>
-</footer>
-<script>
-        // Simple scroll behavior for TopBar
-        window.addEventListener('scroll', () => {
-            const nav = document.querySelector('nav');
-            if (window.scrollY > 20) {
-                nav.classList.add('shadow-md');
-            } else {
-                nav.classList.remove('shadow-md');
-            }
-        });
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-        // Micro-interactions for buttons
-        document.querySelectorAll('button').forEach(btn => {
-            btn.addEventListener('click', function(e) {
-                let ripple = document.createElement('span');
-                ripple.classList.add('ripple');
-                this.appendChild(ripple);
-                setTimeout(() => ripple.remove(), 600);
-            });
-        });
-    </script>
-<style>
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
-        }
-        .animate-float { animation: float 6s ease-in-out infinite; }
-        
-        @keyframes bounce-slow {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-        .animate-bounce-slow { animation: bounce-slow 4s ease-in-out infinite; }
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-surface-container-lowest/95 border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+      <a href="index.html" class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md">smart_toy</span>
+        </div>
+        <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">AIBusinessBot</span>
+      </a>
 
-        .ripple {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            transform: scale(0);
-            animation: ripple-effect 0.6s linear;
-            pointer-events: none;
-        }
-        @keyframes ripple-effect {
-            to { transform: scale(4); opacity: 0; }
-        }
-    </style>
+      <nav class="hidden md:flex items-center gap-gutter-lg">
+        <a href="#funcionalidades" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition duration-state-change">
+          <span data-design-text-token="label-lg">Funcionalidades</span>
+        </a>
+        <a href="#simulador" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition duration-state-change">
+          <span data-design-text-token="label-lg">Simulador IA</span>
+        </a>
+        <a href="#planos" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition duration-state-change">
+          <span data-design-text-token="label-lg">Planos</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" onclick="openAuthModal(&#39;login&#39;)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low transition duration-state-change">
+          <span data-design-text-token="label-lg">Entrar</span>
+        </button>
+        <a href="../dashboard/dashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-primary-container transition duration-state-change shrink-0">
+          <span class="whitespace-nowrap" data-design-text-token="label-lg">Acessar Painel</span>
+          <span class="material-symbols-outlined text-body-base" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="py-section border-b border-outline-variant bg-surface-container-low">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container w-fit">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">bolt</span>
+            <span class="font-label text-label-md uppercase" data-design-text-token="label-md">Enterprise Tier 2.0</span>
+          </div>
+
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+            Transforme dados corporativos em receita previsível com IA.
+          </h1>
+
+          <p class="font-body text-body-base text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-base">
+            O AIBusinessBot PRO automatiza a qualificação de leads, gera playbooks comerciais baseados em dados reais e conduz atendimentos executivos 24/7 com latência mínima.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+            <button type="button" onclick="openAuthModal(&#39;register&#39;)" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-primary-container transition duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">rocket_launch</span>
+              <span data-design-text-token="label-lg">Implantar IA Corporativa</span>
+            </button>
+            <a href="#simulador" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container transition duration-state-change">
+              <span data-design-text-token="label-lg">Testar Demo Interativa</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-outline-variant">
+            <div>
+              <p class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">+142%</p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Eficiência comercial</p>
+            </div>
+            <div>
+              <p class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">1,8s</p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Tempo de resposta</p>
+            </div>
+            <div>
+              <p class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">94,2%</p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Retenção de contas</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="relative bg-surface-container-lowest p-gutter-md rounded-lg border border-outline-variant shadow-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYILrk8j7M5lYlHAGTwlRtAjf2_uvMvN660cDgyFFIhyRE3Msww0NuHPbi2ktLPotE9OsdZSiZzfXWirWpuk0VwEQBTyjU_rRdBf-KfYSOlxSiAFIu9xPlf2-w7Xef7O4DvUHrR2BhsAx-lIWJCitr0V6kD4yt1rtFvI_EeDFyF1jARV0n9XCEZgpFFg_HX8hN1-NTDhkXmEUOPZwrS8bfZC7eaEBSvmzZgnAXmd_L9GTYrrNTsTWbkss" alt="Visualização tridimensional de rede neural corporativa AIBusinessBot" class="w-full aspect-square object-cover rounded" data-stitch-original-src="95a673de3f560d47===../../images/hero_ai_crystal.jpg">
+            <div class="mt-gutter-md p-gutter-md rounded bg-surface-container-low border border-outline-variant flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div class="w-10 h-10 shrink-0 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+                  <span class="material-symbols-outlined">verified</span>
+                </div>
+                <div class="min-w-0">
+                  <p class="font-label text-label-md uppercase text-on-surface-variant" data-design-text-token="label-md">Motor Preditivo Ativo</p>
+                  <p class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">856 Leads Qualificados</p>
+                </div>
+              </div>
+              <a href="../leads/leads.html" class="font-label text-label-lg text-primary hover:underline shrink-0">
+                <span data-design-text-token="label-lg">Ver funil</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities Bento Grid -->
+    <section id="funcionalidades" class="py-section bg-surface">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl">
+        <div class="max-w-2xl mb-gutter-xl">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface mb-gutter-sm" data-design-text-token="headline-lg">
+            Inteligência operacional de ponta a ponta
+          </h2>
+          <p class="font-body text-body-base text-on-surface-variant" data-design-text-token="body-base">
+            Agentes especializados atuam em conjunto para analisar mercado, responder clientes e priorizar oportunidades de alto valor.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest p-gutter-lg rounded-md border border-outline-variant shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+            <div>
+              <div class="w-12 h-12 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center mb-gutter-md">
+                <span class="material-symbols-outlined">insights</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-on-surface mb-gutter-xs" data-design-text-token="headline-md">Estratégias de Vendas</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Modelos analíticos identificam gargalos no funil e geram playbooks personalizados para sua equipe fechar contratos mais rápido.
+              </p>
+            </div>
+            <a href="../insights/insights.html" class="font-label text-label-lg text-primary hover:underline inline-flex items-center gap-gutter-xs">
+              <span data-design-text-token="label-lg">Explorar Insights</span>
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <article data-component-id="card-featured" data-component-type="card" data-component-variant="filled" class="bg-sidebar-bg text-sidebar-active p-gutter-lg rounded-md border border-outline-variant shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+            <div>
+              <div class="w-12 h-12 rounded bg-primary-container text-on-primary-container flex items-center justify-center mb-gutter-md">
+                <span class="material-symbols-outlined">hub</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-sidebar-active mb-gutter-xs" data-design-text-token="headline-md">Respostas Autônomas</h3>
+              <p class="font-body text-body-sm text-sidebar-text mb-gutter-md" data-design-text-token="body-sm">
+                Atendimento contextual em português, inglês e espanhol com memória longa e integração nativa ao seu CRM.
+              </p>
+              <ul class="space-y-gutter-xs font-label text-label-md text-inverse-primary">
+                <li class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+                  <span>Disponibilidade 24/7 sem filas</span>
+                </li>
+                <li class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+                  <span>Auditoria completa de sentimento</span>
+                </li>
+              </ul>
+            </div>
+            <a href="../dashboard/dashboard.html" class="font-label text-label-lg text-inverse-primary hover:underline inline-flex items-center gap-gutter-xs">
+              <span data-design-text-token="label-lg">Ver Métricas ao Vivo</span>
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest p-gutter-lg rounded-md border border-outline-variant shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+            <div>
+              <div class="w-12 h-12 rounded bg-success-container text-on-success-container flex items-center justify-center mb-gutter-md">
+                <span class="material-symbols-outlined">person_add</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-on-surface mb-gutter-xs" data-design-text-token="headline-md">AI Lead Scoring</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Pontuação preditiva de 0 a 100 que prioriza automaticamente os contatos com maior propensão de fechamento.
+              </p>
+            </div>
+            <a href="../leads/leads.html" class="font-label text-label-lg text-primary hover:underline inline-flex items-center gap-gutter-xs">
+              <span data-design-text-token="label-lg">Abrir Gestão de Leads</span>
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive AI Simulator -->
+    <section id="simulador" class="py-section bg-surface-container-low border-y border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Teste o copiloto executivo agora
+          </h2>
+          <p class="font-body text-body-base text-on-surface-variant" data-design-text-token="body-base">
+            Selecione um cenário abaixo ou envie sua própria pergunta para simular como o motor de IA analisa dados e propõe ações.
+          </p>
+          <div class="flex flex-col gap-gutter-sm">
+            <button type="button" onclick="sendPreset(&#39;Qual é a projeção de conversão para leads acima de 85 pontos?&#39;)" class="text-left p-gutter-md rounded border border-outline-variant bg-surface-container-lowest hover:border-primary transition duration-state-change">
+              <p class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Projeção de Conversão</p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Qual é a projeção de conversão para leads acima de 85 pontos?</p>
+            </button>
+            <button type="button" onclick="sendPreset(&#39;Crie um roteiro de abordagem para decisores de TI.&#39;)" class="text-left p-gutter-md rounded border border-outline-variant bg-surface-container-lowest hover:border-primary transition duration-state-change">
+              <p class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Playbook de Abordagem</p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Crie um roteiro de abordagem para decisores de TI.</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+          <div class="px-gutter-lg py-gutter-md bg-sidebar-bg text-sidebar-active flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-inverse-primary shrink-0">psychology</span>
+              <span class="font-title text-title-md whitespace-nowrap" data-design-text-token="title-md">AI Strategy Lab</span>
+            </div>
+            <span class="font-mono text-mono-code text-inverse-primary shrink-0" data-design-text-token="mono-code">GPT-4o / Online</span>
+          </div>
+
+          <div id="chatMessages" class="p-gutter-lg space-y-gutter-md min-h-[260px] max-h-[340px] overflow-y-auto bg-surface">
+            <div class="flex flex-col gap-gutter-xs max-w-xl">
+              <span class="font-label text-label-md uppercase text-on-surface-variant">AIBusinessBot</span>
+              <div class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface">
+                Olá! Estou conectado aos seus indicadores simulados de vendas e CRM. Como posso apoiar sua operação hoje?
+              </div>
+            </div>
+          </div>
+
+          <form onsubmit="handleChatSubmit(event)" class="p-gutter-md border-t border-outline-variant bg-surface-container-lowest flex items-center gap-gutter-sm">
+            <input id="chatInput" type="text" placeholder="Pergunte sobre metas, funil ou scripts comerciais..." class="flex-1 rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+            <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition duration-state-change">
+              <span data-design-text-token="label-lg">Enviar</span>
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">send</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="planos" class="py-section bg-surface">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface mb-gutter-xs" data-design-text-token="headline-lg">
+              Planos desenhados para escala
+            </h2>
+            <p class="font-body text-body-base text-on-surface-variant" data-design-text-token="body-base">
+              Cobrança transparente integrada ao Stripe, com atualização instantânea de limites.
+            </p>
+          </div>
+          <div class="inline-flex items-center p-gutter-xs rounded bg-surface-container border border-outline-variant">
+            <button type="button" id="btnMonthly" onclick="setBilling(&#39;monthly&#39;)" class="px-gutter-md py-gutter-xs rounded bg-surface-container-lowest text-on-surface font-label text-label-lg shadow-sm">Mensal</button>
+            <button type="button" id="btnAnnual" onclick="setBilling(&#39;annual&#39;)" class="px-gutter-md py-gutter-xs rounded text-on-surface-variant font-label text-label-lg">Anual (-20%)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="bg-surface-container-lowest p-gutter-lg rounded-md border border-outline-variant shadow-sm flex flex-col justify-between gap-gutter-lg">
+            <div>
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Starter</h3>
+              <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Para equipes em estruturação de funil.</p>
+              <p class="font-display text-headline-lg text-on-surface mt-gutter-md tabular-nums" id="priceStarter">R$ 290<span class="font-body text-body-sm text-on-surface-variant">/mês</span></p>
+              <ul class="mt-gutter-md space-y-gutter-sm font-body text-body-sm text-on-surface-variant">
+                <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-success text-body-base">check</span> Até 1.000 leads/mês</li>
+                <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-success text-body-base">check</span> Chat IA com memória padrão</li>
+                <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-success text-body-base">check</span> Exportação CSV</li>
+              </ul>
+            </div>
+            <button type="button" onclick="openAuthModal(&#39;register&#39;, &#39;Starter&#39;)" class="w-full py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low transition duration-state-change">
+              Selecionar Starter
+            </button>
+          </article>
+
+          <article class="bg-surface-container-lowest p-gutter-lg rounded-md border-2 border-primary shadow-md flex flex-col justify-between gap-gutter-lg">
+            <div>
+              <div class="flex items-center justify-between">
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Enterprise PRO</h3>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">Recomendado</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Automação completa com scoring preditivo.</p>
+              <p class="font-display text-headline-lg text-primary mt-gutter-md tabular-nums" id="pricePro">R$ 890<span class="font-body text-body-sm text-on-surface-variant">/mês</span></p>
+              <ul class="mt-gutter-md space-y-gutter-sm font-body text-body-sm text-on-surface-variant">
+                <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-success text-body-base">check</span> Leads ilimitados e AI Scoring</li>
+                <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-success text-body-base">check</span> AI Strategy Lab completo</li>
+                <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-success text-body-base">check</span> Integração bidirecional CRM</li>
+              </ul>
+            </div>
+            <button type="button" onclick="openAuthModal(&#39;register&#39;, &#39;Enterprise PRO&#39;)" class="w-full py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition duration-state-change">
+              Iniciar Enterprise PRO
+            </button>
+          </article>
+
+          <article class="bg-surface-container-lowest p-gutter-lg rounded-md border border-outline-variant shadow-sm flex flex-col justify-between gap-gutter-lg">
+            <div>
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Custom VPC</h3>
+              <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Infraestrutura dedicada e SLA contratual.</p>
+              <p class="font-display text-headline-lg text-on-surface mt-gutter-md">Sob consulta</p>
+              <ul class="mt-gutter-md space-y-gutter-sm font-body text-body-sm text-on-surface-variant">
+                <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-success text-body-base">check</span> Instância privada e SOC2</li>
+                <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-success text-body-base">check</span> Modelos fine-tuned próprios</li>
+                <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-success text-body-base">check</span> Gerente de conta dedicado</li>
+              </ul>
+            </div>
+            <button type="button" onclick="openAuthModal(&#39;register&#39;, &#39;Custom VPC&#39;)" class="w-full py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low transition duration-state-change">
+              Falar com Especialista
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-sidebar-bg text-sidebar-text py-gutter-xl border-t border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="font-headline text-title-md text-sidebar-active">AIBusinessBot PRO</span>
+        <span class="font-body text-body-sm">• Nexus Intelligence</span>
+      </div>
+      <p class="font-body text-body-sm">© 2026 AIBusinessBot. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <dialog id="authModal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="bg-surface-container-lowest text-on-surface rounded-lg border border-outline-variant shadow-xl p-0 max-w-md w-full backdrop:bg-inverse-surface/50">
+    <header class="flex items-start justify-between p-gutter-lg border-b border-outline-variant">
+      <div>
+        <h2 id="authModalTitle" class="font-headline text-headline-md text-on-surface">Acessar Plataforma</h2>
+        <p id="authModalDesc" class="font-body text-body-sm text-on-surface-variant">Entre com suas credenciais corporativas.</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;authModal&#39;).close()" aria-label="Fechar" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </header>
+    <form onsubmit="handleAuthSubmit(event)" class="p-gutter-lg space-y-gutter-md">
+      <div>
+        <label for="authEmail" class="block font-label text-label-lg text-on-surface mb-gutter-xs">E-mail Corporativo</label>
+        <input id="authEmail" type="email" required value="admin@aibot.com" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-sm focus:border-primary focus:ring-primary">
+      </div>
+      <div>
+        <label for="authPassword" class="block font-label text-label-lg text-on-surface mb-gutter-xs">Senha</label>
+        <input id="authPassword" type="password" required value="••••••••" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-sm focus:border-primary focus:ring-primary">
+      </div>
+      <button type="submit" class="w-full py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition duration-state-change">
+        Continuar para o Dashboard
+      </button>
+    </form>
+  </dialog>
+
+  <script>
+    function setBilling(mode) {
+      const btnM = document.getElementById('btnMonthly');
+      const btnA = document.getElementById('btnAnnual');
+      const pStarter = document.getElementById('priceStarter');
+      const pPro = document.getElementById('pricePro');
+      if (mode === 'annual') {
+        btnA.className = 'px-gutter-md py-gutter-xs rounded bg-surface-container-lowest text-on-surface font-label text-label-lg shadow-sm';
+        btnM.className = 'px-gutter-md py-gutter-xs rounded text-on-surface-variant font-label text-label-lg';
+        pStarter.innerHTML = 'R$ 232<span class="font-body text-body-sm text-on-surface-variant">/mês</span>';
+        pPro.innerHTML = 'R$ 712<span class="font-body text-body-sm text-on-surface-variant">/mês</span>';
+      } else {
+        btnM.className = 'px-gutter-md py-gutter-xs rounded bg-surface-container-lowest text-on-surface font-label text-label-lg shadow-sm';
+        btnA.className = 'px-gutter-md py-gutter-xs rounded text-on-surface-variant font-label text-label-lg';
+        pStarter.innerHTML = 'R$ 290<span class="font-body text-body-sm text-on-surface-variant">/mês</span>';
+        pPro.innerHTML = 'R$ 890<span class="font-body text-body-sm text-on-surface-variant">/mês</span>';
+      }
+    }
+
+    function appendMessage(sender, text, isUser) {
+      const container = document.getElementById('chatMessages');
+      const wrap = document.createElement('div');
+      wrap.className = isUser ? 'flex flex-col items-end gap-gutter-xs' : 'flex flex-col items-start gap-gutter-xs max-w-xl';
+      const label = document.createElement('span');
+      label.className = 'font-label text-label-md uppercase text-on-surface-variant';
+      label.textContent = sender;
+      const bubble = document.createElement('div');
+      bubble.className = isUser
+        ? 'p-gutter-md rounded-md bg-primary text-on-primary font-body text-body-sm max-w-md'
+        : 'p-gutter-md rounded-md bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface';
+      bubble.textContent = text;
+      wrap.appendChild(label);
+      wrap.appendChild(bubble);
+      container.appendChild(wrap);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function getAiReply(prompt) {
+      const p = prompt.toLowerCase();
+      if (p.includes('conversão') || p.includes('85')) {
+        return 'Leads com AI Score acima de 85 apresentam taxa média de fechamento de 41,8% em até 7 dias quando recebem follow-up automatizado nas primeiras 2 horas.';
+      }
+      if (p.includes('roteiro') || p.includes('ti')) {
+        return 'Playbook sugerido para Decisores de TI: 1) Abrir com redução de latência (1,8s); 2) Destacar conformidade SOC2 e VPC dedicada; 3) Propor piloto de 14 dias integrado ao CRM atual.';
+      }
+      return 'Análise concluída: recomendamos priorizar os 18 leads qualificados da semana no painel de Gestão de Leads para maximizar a meta mensal.';
+    }
+
+    function sendPreset(text) {
+      appendMessage('Você', text, true);
+      setTimeout(() => appendMessage('AIBusinessBot', getAiReply(text), false), 350);
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = '';
+      sendPreset(val);
+    }
+
+    function openAuthModal(mode, plan) {
+      const modal = document.getElementById('authModal');
+      const title = document.getElementById('authModalTitle');
+      const desc = document.getElementById('authModalDesc');
+      if (mode === 'register') {
+        title.textContent = plan ? 'Contratar Plano ' + plan : 'Criar Conta Corporativa';
+        desc.textContent = 'Configure seu workspace e acesse o painel executivo.';
+      } else {
+        title.textContent = 'Acessar Plataforma';
+        desc.textContent = 'Entre com suas credenciais corporativas.';
+      }
+      modal.showModal();
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      window.location.href = '../dashboard/dashboard.html';
+    }
+  </script>
+
+
 </body></html>
