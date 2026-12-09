@@ -1,403 +1,414 @@
-<!DOCTYPE html>
-
-<html class="light" lang="pt-BR"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Insights de IA - AIBusinessBot</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<link href="https://cdn.jsdelivr.net/npm/geist@1.0.3/dist/fonts/geist.min.css" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "secondary-fixed-dim": "#bec6e0",
-                        "tertiary-fixed": "#6ffbbe",
-                        "surface-container-highest": "#d3e4fe",
-                        "on-secondary-fixed-variant": "#3f465c",
-                        "secondary-container": "#dae2fd",
-                        "background": "#f8f9ff",
-                        "on-secondary-fixed": "#131b2e",
-                        "error": "#ba1a1a",
-                        "surface-dim": "#cbdbf5",
-                        "primary": "#3525cd",
-                        "surface-tint": "#4d44e3",
-                        "error-container": "#ffdad6",
-                        "primary-fixed": "#e2dfff",
-                        "on-primary-fixed": "#0f0069",
-                        "on-error": "#ffffff",
-                        "tertiary-container": "#006e4b",
-                        "surface-variant": "#d3e4fe",
-                        "on-primary-container": "#dad7ff",
-                        "inverse-primary": "#c3c0ff",
-                        "tertiary": "#005338",
-                        "on-tertiary-container": "#67f4b7",
-                        "inverse-surface": "#213145",
-                        "secondary-fixed": "#dae2fd",
-                        "on-secondary": "#ffffff",
-                        "secondary": "#565e74",
-                        "on-tertiary": "#ffffff",
-                        "on-background": "#0b1c30",
-                        "outline": "#777587",
-                        "surface-container-low": "#eff4ff",
-                        "surface-container-lowest": "#ffffff",
-                        "surface-container": "#e5eeff",
-                        "surface": "#f8f9ff",
-                        "primary-fixed-dim": "#c3c0ff",
-                        "on-surface": "#0b1c30",
-                        "inverse-on-surface": "#eaf1ff",
-                        "primary-container": "#4f46e5",
-                        "on-tertiary-fixed": "#002113",
-                        "on-surface-variant": "#464555",
-                        "tertiary-fixed-dim": "#4edea3",
-                        "on-tertiary-fixed-variant": "#005236",
-                        "surface-container-high": "#dce9ff",
-                        "on-primary-fixed-variant": "#3323cc",
-                        "surface-bright": "#f8f9ff",
-                        "on-secondary-container": "#5c647a",
-                        "on-primary": "#ffffff",
-                        "outline-variant": "#c7c4d8",
-                        "on-error-container": "#93000a"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "margin-mobile": "16px",
-                        "gutter": "24px",
-                        "container-max": "1440px",
-                        "base-unit": "4px",
-                        "sidebar-width": "280px",
-                        "margin-desktop": "32px"
-                    },
-                    "fontFamily": {
-                        "display-lg-mobile": ["Geist"],
-                        "mono-code": ["JetBrains Mono"],
-                        "label-md": ["Geist"],
-                        "body-sm": ["Geist"],
-                        "body-base": ["Geist"],
-                        "headline-md": ["Geist"],
-                        "display-lg": ["Geist"]
-                    },
-                    "fontSize": {
-                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
-                        "mono-code": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
-                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
-                        "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
-                        "body-base": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
-                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
-                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
-                    }
-                },
-            },
-        }
-    </script>
-<style>
-        body { font-family: 'Geist', sans-serif; background-color: #f8f9ff; }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(226, 232, 240, 0.8);
-        }
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-        .chart-bar-support { width: 45%; }
-        .chart-bar-sales { width: 30%; }
-        .chart-bar-tech { width: 25%; }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
-    </style>
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insights de IA | AIBusinessBot</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7f7b21d9e997b938===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sidebar-bg': '#0F172A',
+        'sidebar-surface': '#1E293B',
+        'sidebar-text': '#94A3B8',
+        'sidebar-active': '#FFFFFF',
+        'success': '#006E4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#004730',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'primary': '#002B92',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#003EC7',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#4E5B92',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DDE1FF',
+        'on-secondary-container': '#1E2D61',
+        'tertiary': '#005338',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#006E4B',
+        'on-tertiary-container': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FBF8FF',
+        'on-background': '#1A1B23',
+        'surface': '#FBF8FF',
+        'surface-dim': '#D9D9E4',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F2FE',
+        'surface-container': '#EDEDF8',
+        'surface-container-high': '#E8E7F3',
+        'surface-container-highest': '#E2E1ED',
+        'on-surface': '#1A1B23',
+        'surface-variant': '#E0E1F3',
+        'on-surface-variant': '#434654',
+        'outline': '#747686',
+        'outline-variant': '#C4C5D7',
+        'inverse-surface': '#0F172A',
+        'inverse-on-surface': '#F0F0FB',
+        'inverse-primary': '#B7C4FF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-base': ['15px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '0.05em', fontWeight: '600' }],
+        'mono-code': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
 </head>
-<body class="text-on-surface">
-<!-- SideNavBar Shell -->
-<aside class="fixed left-0 top-0 bottom-0 flex flex-col w-[280px] z-50 bg-inverse-surface dark:bg-inverse-surface shadow-md">
-<div class="p-6">
-<h1 class="font-headline-md text-headline-md font-bold text-white">AIBusinessBot</h1>
-<p class="font-body-sm text-body-sm text-slate-400">Enterprise Tier</p>
-</div>
-<nav class="flex-1 px-4 space-y-2 mt-4">
-<!-- Dashboard -->
-<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-on-secondary-fixed-variant hover:text-white transition-colors" href="#">
-<span class="material-symbols-outlined">dashboard</span>
-<span class="font-body-sm text-body-sm">Dashboard</span>
-</a>
-<!-- Chat IA -->
-<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-on-secondary-fixed-variant hover:text-white transition-colors" href="#">
-<span class="material-symbols-outlined">forum</span>
-<span class="font-body-sm text-body-sm">Chat IA</span>
-</a>
-<!-- Histórico (Mapped to Insights) - ACTIVE -->
-<a class="flex items-center gap-3 px-4 py-3 text-white bg-primary-container rounded-lg" href="#">
-<span class="material-symbols-outlined">history</span>
-<span class="font-body-sm text-body-sm">Histórico</span>
-</a>
-<!-- Configurações -->
-<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-on-secondary-fixed-variant hover:text-white transition-colors" href="#">
-<span class="material-symbols-outlined">settings</span>
-<span class="font-body-sm text-body-sm">Configurações</span>
-</a>
-<!-- Admin -->
-<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-on-secondary-fixed-variant hover:text-white transition-colors" href="#">
-<span class="material-symbols-outlined">admin_panel_settings</span>
-<span class="font-body-sm text-body-sm">Admin</span>
-</a>
-<!-- Perfil -->
-<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-on-secondary-fixed-variant hover:text-white transition-colors" href="#">
-<span class="material-symbols-outlined">account_circle</span>
-<span class="font-body-sm text-body-sm">Perfil</span>
-</a>
-</nav>
-<div class="p-6 mt-auto">
-<button class="w-full py-3 px-4 bg-primary text-white rounded-lg font-body-sm text-body-sm hover:opacity-90 transition-opacity">
-                Upgrade Plan
-            </button>
-</div>
-</aside>
-<!-- TopNavBar Shell -->
-<header class="flex justify-between items-center h-16 px-margin-desktop ml-[280px] w-[calc(100%-280px)] fixed top-0 bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline shadow-sm z-40">
-<div class="flex items-center gap-4 w-1/3">
-<div class="relative w-full max-w-md">
-<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
-<input class="w-full pl-10 pr-4 py-1.5 bg-surface-container-low border border-outline-variant rounded-full text-body-sm font-body-sm focus:outline-none focus:ring-2 focus:ring-primary/20" placeholder="Pesquisar insights..." type="text"/>
-</div>
-</div>
-<div class="flex items-center gap-6">
-<button class="text-on-surface-variant hover:text-primary transition-colors">
-<span class="material-symbols-outlined">notifications</span>
-</button>
-<button class="text-on-surface-variant hover:text-primary transition-colors">
-<span class="material-symbols-outlined">help</span>
-</button>
-<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant">
-<img alt="User Avatar" data-alt="Close up professional headshot of a female executive in a modern workspace, soft natural lighting, high-end photography, neutral colors, minimalist office background, 8k resolution, crisp detail, sharp focus, professional demeanor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCslQKw5N1uLvuJoyS9InAyGQgyg2ZSfohtGCAg7dgO5ATk0DngA5J8B3cbsGXQ5SIVcpV7wThfSkicnH9OQMmYKBIpDuqLJUpBqveWPPcq6FX6ntAnGkBJBwWlWgPES5jmGhYDRHJ-F7Lxl7NJozUh_-dEYEE6izE1DFYtNufcfAJ_9ZtJthE5xgvhAVof7F9bI1HlVgoz718U13dKuA0_kN3S3fxrgfslZvxGiYOn3IVdoa0ncYA0wA"/>
-</div>
-</div>
-</header>
-<!-- Main Content Canvas -->
-<main class="ml-[280px] mt-16 p-margin-desktop min-h-screen animate-fade-in">
-<!-- Header Section -->
-<section class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-<div>
-<h2 class="font-headline-md text-headline-md text-on-surface">Insights de IA</h2>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Análise de desempenho e recomendações estratégicas</p>
-</div>
-<div class="flex items-center gap-3">
-<div class="flex items-center gap-2 px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container transition-colors">
-<span class="material-symbols-outlined text-[20px]">calendar_today</span>
-<span class="font-body-sm text-body-sm">Últimos 30 Dias</span>
-<span class="material-symbols-outlined text-[20px]">expand_more</span>
-</div>
-<button class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg font-body-sm text-body-sm hover:shadow-lg transition-all active:scale-[0.98]">
-<span class="material-symbols-outlined text-[20px]">download</span>
-                    Export Report
-                </button>
-</div>
-</section>
-<!-- Metric Cards Bento Grid -->
-<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-gutter">
-<!-- Metric 1 -->
-<div class="glass-card p-6 rounded-xl shadow-sm">
-<div class="flex items-center justify-between mb-4">
-<div class="p-2 bg-primary-fixed rounded-lg text-primary">
-<span class="material-symbols-outlined">sentiment_very_satisfied</span>
-</div>
-<span class="text-tertiary font-label-md text-label-md flex items-center gap-1">
-<span class="material-symbols-outlined text-sm">trending_up</span> +4.2%
-                    </span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Sentimento Médio do Cliente</p>
-<h3 class="font-display-lg text-display-lg text-on-surface mt-1">92%</h3>
-<div class="w-full bg-surface-container rounded-full h-1.5 mt-4 overflow-hidden">
-<div class="bg-primary h-full w-[92%] transition-all duration-1000"></div>
-</div>
-</div>
-<!-- Metric 2 -->
-<div class="glass-card p-6 rounded-xl shadow-sm">
-<div class="flex items-center justify-between mb-4">
-<div class="p-2 bg-tertiary-fixed rounded-lg text-tertiary">
-<span class="material-symbols-outlined">timer</span>
-</div>
-<span class="text-primary font-label-md text-label-md flex items-center gap-1">
-<span class="material-symbols-outlined text-sm">trending_down</span> -12s
-                    </span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Tempo de Resposta Médio</p>
-<h3 class="font-display-lg text-display-lg text-on-surface mt-1">1.8s</h3>
-<div class="flex gap-1 items-end h-6 mt-4">
-<div class="w-2 bg-tertiary-fixed-dim h-3 rounded-t-sm"></div>
-<div class="w-2 bg-tertiary-fixed-dim h-4 rounded-t-sm"></div>
-<div class="w-2 bg-tertiary-fixed-dim h-5 rounded-t-sm"></div>
-<div class="w-2 bg-tertiary h-6 rounded-t-sm"></div>
-<div class="w-2 bg-tertiary-fixed-dim h-4 rounded-t-sm"></div>
-</div>
-</div>
-<!-- Metric 3 -->
-<div class="glass-card p-6 rounded-xl shadow-sm">
-<div class="flex items-center justify-between mb-4">
-<div class="p-2 bg-secondary-container rounded-lg text-secondary">
-<span class="material-symbols-outlined">smart_toy</span>
-</div>
-<span class="text-tertiary font-label-md text-label-md flex items-center gap-1">
-<span class="material-symbols-outlined text-sm">bolt</span> Alta
-                    </span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Taxa de Automação</p>
-<h3 class="font-display-lg text-display-lg text-on-surface mt-1">87.5%</h3>
-<div class="w-full flex gap-1 mt-4">
-<div class="flex-1 bg-primary h-1.5 rounded-full"></div>
-<div class="flex-1 bg-primary h-1.5 rounded-full"></div>
-<div class="flex-1 bg-primary h-1.5 rounded-full"></div>
-<div class="flex-1 bg-surface-container h-1.5 rounded-full"></div>
-</div>
-</div>
-</section>
-<!-- Main Content Layout (Asymmetric) -->
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter mb-gutter">
-<!-- Topics Distribution Chart -->
-<div class="lg:col-span-2 glass-card p-8 rounded-xl shadow-sm">
-<div class="flex items-center justify-between mb-8">
-<h4 class="font-headline-md text-headline-md text-on-surface">Distribuição de Tópicos</h4>
-<button class="p-2 hover:bg-surface-container rounded-lg transition-colors">
-<span class="material-symbols-outlined text-on-surface-variant">more_horiz</span>
-</button>
-</div>
-<div class="relative h-64 w-full flex items-end justify-around gap-4 pb-8">
-<!-- Bars -->
-<div class="flex flex-col items-center gap-4 w-full max-w-[80px]">
-<div class="chart-bar-support bg-primary rounded-t-lg w-full" style="height: 180px;"></div>
-<span class="font-label-md text-label-md text-on-surface-variant">Suporte</span>
-</div>
-<div class="flex flex-col items-center gap-4 w-full max-w-[80px]">
-<div class="chart-bar-sales bg-tertiary rounded-t-lg w-full" style="height: 120px;"></div>
-<span class="font-label-md text-label-md text-on-surface-variant">Vendas</span>
-</div>
-<div class="flex flex-col items-center gap-4 w-full max-w-[80px]">
-<div class="chart-bar-tech bg-secondary rounded-t-lg w-full" style="height: 100px;"></div>
-<span class="font-label-md text-label-md text-on-surface-variant">Técnico</span>
-</div>
-<div class="flex flex-col items-center gap-4 w-full max-w-[80px]">
-<div class="bg-primary-fixed-dim rounded-t-lg w-full" style="height: 60px;"></div>
-<span class="font-label-md text-label-md text-on-surface-variant">Financeiro</span>
-</div>
-<!-- Grid Lines Overlay -->
-<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-20 border-b border-outline">
-<div class="border-t border-outline w-full"></div>
-<div class="border-t border-outline w-full"></div>
-<div class="border-t border-outline w-full"></div>
-</div>
-</div>
-</div>
-<!-- Performance Score Card -->
-<div class="glass-card p-8 rounded-xl shadow-sm flex flex-col items-center justify-center text-center">
-<h4 class="font-headline-md text-headline-md text-on-surface mb-6">AI Performance Score</h4>
-<div class="relative h-48 w-48 mb-6">
-<svg class="h-full w-full transform -rotate-90">
-<circle class="text-surface-container" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-width="12"></circle>
-<circle class="text-primary transition-all duration-1000 ease-in-out" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-dasharray="552.92" stroke-dashoffset="66.35" stroke-width="12"></circle>
-</svg>
-<div class="absolute inset-0 flex flex-col items-center justify-center">
-<span class="font-display-lg text-display-lg text-on-surface">88</span>
-<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Optimized</span>
-</div>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant max-w-[200px]">Seu modelo está operando com 12% mais eficiência que a média do setor.</p>
-</div>
-</div>
-<!-- Insights List Section -->
-<section class="glass-card p-8 rounded-xl shadow-sm overflow-hidden">
-<div class="flex items-center gap-3 mb-8">
-<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
-<h4 class="font-headline-md text-headline-md text-on-surface">Insights Acionáveis</h4>
-</div>
-<div class="space-y-4">
-<!-- Insight 1 -->
-<div class="flex items-start gap-4 p-4 rounded-xl hover:bg-surface-container-low transition-colors border border-transparent hover:border-outline-variant group">
-<div class="mt-1 h-10 w-10 shrink-0 bg-tertiary-container text-on-tertiary-container rounded-lg flex items-center justify-center">
-<span class="material-symbols-outlined">trending_up</span>
-</div>
-<div class="flex-1">
-<div class="flex items-center justify-between mb-1">
-<span class="font-body-base text-body-base font-bold text-on-surface">Otimização de Vendas</span>
-<span class="px-2 py-0.5 bg-tertiary-container text-on-tertiary-container rounded-full text-[10px] font-bold uppercase">Prioridade Alta</span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Aumentar a prospecção de vendas no setor de Tecnologia. Os dados mostram um aumento de 24% no interesse orgânico em soluções de cloud este mês.</p>
-<div class="mt-3 flex gap-2">
-<button class="text-primary font-label-md text-label-md hover:underline">Ver Detalhes</button>
-<button class="text-on-surface-variant font-label-md text-label-md hover:text-on-surface">Ignorar</button>
-</div>
-</div>
-</div>
-<!-- Insight 2 -->
-<div class="flex items-start gap-4 p-4 rounded-xl hover:bg-surface-container-low transition-colors border border-transparent hover:border-outline-variant group">
-<div class="mt-1 h-10 w-10 shrink-0 bg-primary-fixed text-primary rounded-lg flex items-center justify-center">
-<span class="material-symbols-outlined">edit_note</span>
-</div>
-<div class="flex-1">
-<div class="flex items-center justify-between mb-1">
-<span class="font-body-base text-body-base font-bold text-on-surface">Templates de Resposta</span>
-<span class="px-2 py-0.5 bg-surface-container-highest text-on-surface-variant rounded-full text-[10px] font-bold uppercase">Média</span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Otimizar os templates de resposta para consultas de precificação. A taxa de conversão cai em interações que levam mais de 3 trocas de mensagens.</p>
-<div class="mt-3 flex gap-2">
-<button class="text-primary font-label-md text-label-md hover:underline">Aplicar Sugestão</button>
-<button class="text-on-surface-variant font-label-md text-label-md hover:text-on-surface">Ignorar</button>
-</div>
-</div>
-</div>
-<!-- Insight 3 -->
-<div class="flex items-start gap-4 p-4 rounded-xl hover:bg-surface-container-low transition-colors border border-transparent hover:border-outline-variant group">
-<div class="mt-1 h-10 w-10 shrink-0 bg-secondary-container text-secondary rounded-lg flex items-center justify-center">
-<span class="material-symbols-outlined">history_toggle_off</span>
-</div>
-<div class="flex-1">
-<div class="flex items-center justify-between mb-1">
-<span class="font-body-base text-body-base font-bold text-on-surface">Horário de Pico</span>
-<span class="px-2 py-0.5 bg-surface-container-highest text-on-surface-variant rounded-full text-[10px] font-bold uppercase">Baixa</span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Escalonar recursos de IA entre 14:00 e 16:00 (GMT-3). Detectamos um gargalo recorrente de latência neste período nas últimas duas semanas.</p>
-<div class="mt-3 flex gap-2">
-<button class="text-primary font-label-md text-label-md hover:underline">Agendar Escalonamento</button>
-<button class="text-on-surface-variant font-label-md text-label-md hover:text-on-surface">Ignorar</button>
-</div>
-</div>
-</div>
-</div>
-</section>
-</main>
-<!-- Footer Decorative / Legal -->
-<footer class="ml-[280px] p-8 text-center text-on-surface-variant font-label-md text-label-md border-t border-outline-variant">
-        © 2024 Nexus Intelligence System. Todos os direitos reservados. 
-        <span class="mx-2">|</span> 
-        Privacidade e Segurança
-    </footer>
-<script>
-        // Micro-interactions and subtle effects
-        document.addEventListener('DOMContentLoaded', () => {
-            // Simulated data loading for charts
-            const bars = document.querySelectorAll('.chart-bar-support, .chart-bar-sales, .chart-bar-tech');
-            bars.forEach(bar => {
-                const originalHeight = bar.style.height;
-                bar.style.height = '0px';
-                setTimeout(() => {
-                    bar.style.transition = 'height 1s cubic-bezier(0.34, 1.56, 0.64, 1)';
-                    bar.style.height = originalHeight;
-                }, 300);
-            });
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-            // Tab highlighting logic (Double check from instructions)
-            // 'Histórico' is active as per prompt requirement.
-        });
-    </script>
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-inverse-surface/50 z-40 hidden lg:hidden"></div>
+
+  <!-- Shared SideNavBar -->
+  <aside id="appSidebar" class="fixed lg:sticky top-0 left-0 z-50 w-64 min-h-[1024px] bg-sidebar-bg text-sidebar-text flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div>
+      <div class="p-gutter-lg border-b border-sidebar-surface flex items-center justify-between">
+        <a href="../landing/index.html" class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md">smart_toy</span>
+          </div>
+          <div>
+            <p class="font-headline text-title-md text-sidebar-active leading-tight">AIBusinessBot</p>
+            <p class="font-label text-label-md text-sidebar-text">Enterprise PRO</p>
+          </div>
+        </a>
+        <button type="button" onclick="toggleSidebar()" class="lg:hidden text-sidebar-text hover:text-sidebar-active" aria-label="Fechar menu">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <nav class="p-gutter-md space-y-gutter-xs" aria-label="Navegação principal">
+        <a href="../dashboard/dashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-sidebar-text hover:bg-sidebar-surface hover:text-sidebar-active font-label text-label-lg transition duration-state-change">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../leads/leads.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-sidebar-text hover:bg-sidebar-surface hover:text-sidebar-active font-label text-label-lg transition duration-state-change">
+          <span class="material-symbols-outlined">groups</span>
+          <span>Gestão de Leads</span>
+        </a>
+        <a href="../insights/insights.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+          <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">insights</span>
+          <span>Insights de IA</span>
+        </a>
+        <a href="../dashboard/dashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-sidebar-text hover:bg-sidebar-surface hover:text-sidebar-active font-label text-label-lg transition duration-state-change">
+          <span class="material-symbols-outlined">forum</span>
+          <span>Chat IA</span>
+        </a>
+        <a href="../landing/index.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-sidebar-text hover:bg-sidebar-surface hover:text-sidebar-active font-label text-label-lg transition duration-state-change">
+          <span class="material-symbols-outlined">public</span>
+          <span>Site Público</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-gutter-md border-t border-sidebar-surface">
+      <a href="../dashboard/dashboard.html" class="w-full py-gutter-sm px-gutter-md rounded bg-tertiary-container text-on-tertiary-container font-label text-label-lg flex items-center justify-center gap-gutter-xs hover:opacity-90 transition duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+        <span>Gerenciar Plano</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Shell -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Shared TopNavBar -->
+    <header class="sticky top-0 z-30 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md flex-1">
+        <button type="button" onclick="toggleSidebar()" class="lg:hidden p-gutter-xs rounded text-on-surface-variant hover:bg-surface-container" aria-label="Abrir menu">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+        <div class="relative w-full max-w-sm">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-title-md">search</span>
+          <input id="insightSearch" type="text" oninput="filterRecommendations(this.value)" placeholder="Pesquisar recomendações..." class="w-full pl-10 pr-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <button type="button" onclick="showToast(&#39;Modelo preditivo atualizado com dados das últimas 24h.&#39;)" class="p-gutter-xs rounded-full text-on-surface-variant hover:bg-surface-container hover:text-primary transition duration-state-change" aria-label="Notificações">
+          <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-outline-variant">
+          <div class="text-right hidden sm:block">
+            <p class="font-label text-label-lg text-on-surface leading-tight">Alex Ribeiro</p>
+            <p class="font-label text-label-md text-on-surface-variant">Gerente de Receita</p>
+          </div>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwzM4OgBBkccW2en_cvTOTzzZNn5K5hGOL--0E3kVCexxRuQFx37TnFKy1vjfOA0WYk98Vn8B22hP8syD1krUF8mdvjqos6IxgHt9L5uupZ5TWi3Kuf-dMHohkJ9Al6WjkjVTKSI1Kpg9w6K-FOLwT1pdz05Nt59u7opF5pDA6rlHh7bj2CwzK_o_19UChezl64HoAq1UUhK2ErkNUSAXErjBTkNLXeRHFkoxceMC-HKWRoJw" alt="Alex Ribeiro" class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-stitch-original-src="2e91f983661116f9===../../images/avatar_alex.jpg">
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-gutter-md lg:p-gutter-xl pb-24 max-w-7xl w-full mx-auto space-y-gutter-lg">
+      <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Insights de IA</h1>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Análise de sentimento, eficiência dos agentes e recomendações estratégicas.</p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <select id="insightPeriod" onchange="updateInsightsPeriod(this.value)" class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-label text-label-lg text-on-surface focus:border-primary focus:ring-primary">
+            <option value="30d">Últimos 30 dias</option>
+            <option value="7d">Últimos 7 dias</option>
+            <option value="90d">Último trimestre</option>
+          </select>
+          <button type="button" onclick="showToast(&#39;Relatório executivo de IA exportado com sucesso.&#39;)" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-primary-container transition duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg">Exportar Relatório</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Metric Bento Grid -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <article class="bg-surface-container-lowest p-gutter-lg rounded-md border border-outline-variant shadow-sm flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div class="p-gutter-sm rounded bg-secondary-container text-primary">
+              <span class="material-symbols-outlined">sentiment_very_satisfied</span>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums" id="sentimentDelta">+4,2%</span>
+          </div>
+          <div>
+            <p class="font-body text-body-sm text-on-surface-variant">Sentimento Médio do Cliente</p>
+            <h2 class="font-display text-headline-lg text-on-surface tabular-nums mt-gutter-xs" id="sentimentVal">92,0%</h2>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+            <div id="sentimentBar" class="h-full bg-primary rounded-full w-[92%]"></div>
+          </div>
+        </article>
+
+        <article class="bg-surface-container-lowest p-gutter-lg rounded-md border border-outline-variant shadow-sm flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div class="p-gutter-sm rounded bg-success-container text-on-success-container">
+              <span class="material-symbols-outlined">timer</span>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md tabular-nums">-12s</span>
+          </div>
+          <div>
+            <p class="font-body text-body-sm text-on-surface-variant">Tempo Médio de Resposta</p>
+            <h2 class="font-display text-headline-lg text-on-surface tabular-nums mt-gutter-xs" id="latencyVal">1,8s</h2>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant">Latência p95 dentro da meta institucional (&lt; 2,5s).</p>
+        </article>
+
+        <article class="bg-surface-container-lowest p-gutter-lg rounded-md border border-outline-variant shadow-sm flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div class="p-gutter-sm rounded bg-surface-container text-secondary">
+              <span class="material-symbols-outlined">smart_toy</span>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums">+6,8%</span>
+          </div>
+          <div>
+            <p class="font-body text-body-sm text-on-surface-variant">Resolução Autônoma</p>
+            <h2 class="font-display text-headline-lg text-on-surface tabular-nums mt-gutter-xs" id="autoVal">87,4%</h2>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant">Conversas concluídas sem escalonamento humano.</p>
+        </article>
+      </section>
+
+      <!-- Topic Distribution + Recommendations -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+        <div class="lg:col-span-5 bg-surface-container-lowest p-gutter-lg rounded-md border border-outline-variant shadow-sm space-y-gutter-md">
+          <div>
+            <h3 class="font-headline text-headline-md text-on-surface">Tópicos Mais Frequentes</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Classificação automática por intenção de compra</p>
+          </div>
+          <div class="space-y-gutter-md">
+            <div>
+              <div class="flex justify-between font-label text-label-lg mb-gutter-xs">
+                <span>Suporte &amp; Onboarding</span>
+                <span class="font-mono text-mono-code text-primary tabular-nums">45%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full bg-primary rounded-full w-[45%]"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between font-label text-label-lg mb-gutter-xs">
+                <span>Cotações &amp; Vendas B2B</span>
+                <span class="font-mono text-mono-code text-tertiary tabular-nums">32%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full bg-tertiary-container rounded-full w-[32%]"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between font-label text-label-lg mb-gutter-xs">
+                <span>Integração Técnica / API</span>
+                <span class="font-mono text-mono-code text-secondary tabular-nums">23%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full bg-secondary rounded-full w-[23%]"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-gutter-md">
+          <h3 class="font-headline text-headline-md text-on-surface">Recomendações Estratégicas (AI Strategy Lab)</h3>
+          <div id="recommendationsList" class="grid grid-cols-1 gap-gutter-md"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden px-gutter-lg py-gutter-sm rounded bg-sidebar-bg text-sidebar-active font-label text-label-lg shadow-lg"></div>
+
+  <script>
+    const periodData = {
+      '30d': { sentiment: '92,0%', delta: '+4,2%', width: '92%', latency: '1,8s', auto: '87,4%' },
+      '7d':  { sentiment: '94,1%', delta: '+6,0%', width: '94%', latency: '1,6s', auto: '89,1%' },
+      '90d': { sentiment: '90,5%', delta: '+2,8%', width: '91%', latency: '2,0s', auto: '85,2%' }
+    };
+
+    const recommendations = [
+      {
+        id: 1,
+        tag: 'Oportunidade de Conversão',
+        title: 'Antecipar Follow-up para Leads Score 85+',
+        desc: 'Contatos qualificados entre 09h e 11h convertem 34% mais quando recebem resumo executivo em até 15 minutos.',
+        applied: false
+      },
+      {
+        id: 2,
+        tag: 'Eficiência Operacional',
+        title: 'Ativar Resposta Automática para Dúvidas de API',
+        desc: '23% dos tickets técnicos repetem perguntas de autenticação. Publicar snippet guiado reduz escalonamento em 18%.',
+        applied: false
+      }
+    ];
+
+    function toggleSidebar() {
+      document.getElementById('appSidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.toggle('hidden');
+    }
+
+    function updateInsightsPeriod(period) {
+      const d = periodData[period] || periodData['30d'];
+      document.getElementById('sentimentVal').textContent = d.sentiment;
+      document.getElementById('sentimentDelta').textContent = d.delta;
+      document.getElementById('sentimentBar').style.width = d.width;
+      document.getElementById('latencyVal').textContent = d.latency;
+      document.getElementById('autoVal').textContent = d.auto;
+      showToast('Indicadores atualizados para o período selecionado.');
+    }
+
+    function renderRecommendations(filter = '') {
+      const q = filter.toLowerCase();
+      const list = document.getElementById('recommendationsList');
+      const items = recommendations.filter(r => r.title.toLowerCase().includes(q) || r.desc.toLowerCase().includes(q));
+      list.innerHTML = items.map(r => `
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest p-gutter-lg rounded-md border border-outline-variant shadow-sm flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full ${r.applied ? 'bg-success-container text-on-success-container' : 'bg-secondary-container text-on-secondary-container'} font-label text-label-md mb-gutter-xs">
+                ${r.applied ? 'Estratégia Ativa' : r.tag}
+              </span>
+              <h4 class="font-title text-title-md text-on-surface">${r.title}</h4>
+            </div>
+            <span class="material-symbols-outlined ${r.applied ? 'text-success' : 'text-primary'}">${r.applied ? 'check_circle' : 'auto_awesome'}</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant">${r.desc}</p>
+          <footer class="pt-gutter-sm border-t border-outline-variant flex justify-end">
+            <button
+              type="button"
+              onclick="applyStrategy(${r.id})"
+              ${r.applied ? 'disabled' : ''}
+              class="px-gutter-md py-gutter-xs rounded ${r.applied ? 'bg-surface-container text-on-surface-variant cursor-default' : 'bg-primary text-on-primary hover:bg-primary-container'} font-label text-label-lg transition duration-state-change"
+            >
+              ${r.applied ? 'Aplicada no Funil' : 'Aplicar Estratégia'}
+            </button>
+          </footer>
+        </article>
+      `).join('');
+    }
+
+    function filterRecommendations(val) {
+      renderRecommendations(val);
+    }
+
+    function applyStrategy(id) {
+      const item = recommendations.find(r => r.id === id);
+      if (!item || item.applied) return;
+      item.applied = true;
+      renderRecommendations(document.getElementById('insightSearch').value);
+      showToast(`Playbook "${item.title}" ativado com sucesso.`);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+
+    renderRecommendations();
+  </script>
+
+
 </body></html>
