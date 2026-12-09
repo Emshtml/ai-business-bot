@@ -1,505 +1,535 @@
-<!DOCTYPE html>
-
-<html class="light" lang="pt-BR"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Gestão de Leads | AIBusinessBot</title>
-<!-- Fonts & Icons -->
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@400&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "tertiary-container": "#006e4b",
-                        "on-secondary-container": "#5c647a",
-                        "on-primary": "#ffffff",
-                        "secondary-fixed-dim": "#bec6e0",
-                        "surface-bright": "#f8f9ff",
-                        "inverse-surface": "#213145",
-                        "surface-container": "#e5eeff",
-                        "primary-fixed": "#e2dfff",
-                        "on-surface": "#0b1c30",
-                        "secondary": "#565e74",
-                        "on-tertiary-fixed": "#002113",
-                        "on-primary-fixed-variant": "#3323cc",
-                        "on-primary-container": "#dad7ff",
-                        "surface-tint": "#4d44e3",
-                        "tertiary": "#005338",
-                        "surface-container-lowest": "#ffffff",
-                        "on-primary-fixed": "#0f0069",
-                        "surface": "#f8f9ff",
-                        "on-tertiary-fixed-variant": "#005236",
-                        "tertiary-fixed": "#6ffbbe",
-                        "primary-container": "#4f46e5",
-                        "on-secondary": "#ffffff",
-                        "on-tertiary-container": "#67f4b7",
-                        "inverse-on-surface": "#eaf1ff",
-                        "on-secondary-fixed-variant": "#3f465c",
-                        "error-container": "#ffdad6",
-                        "tertiary-fixed-dim": "#4edea3",
-                        "surface-container-high": "#dce9ff",
-                        "primary": "#3525cd",
-                        "inverse-primary": "#c3c0ff",
-                        "on-tertiary": "#ffffff",
-                        "on-error": "#ffffff",
-                        "error": "#ba1a1a",
-                        "surface-container-low": "#eff4ff",
-                        "surface-container-highest": "#d3e4fe",
-                        "outline": "#777587",
-                        "primary-fixed-dim": "#c3c0ff",
-                        "on-surface-variant": "#464555",
-                        "outline-variant": "#c7c4d8",
-                        "surface-dim": "#cbdbf5",
-                        "on-secondary-fixed": "#131b2e",
-                        "surface-variant": "#d3e4fe",
-                        "secondary-fixed": "#dae2fd",
-                        "on-error-container": "#93000a",
-                        "secondary-container": "#dae2fd",
-                        "on-background": "#0b1c30",
-                        "background": "#f8f9ff"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "margin-mobile": "16px",
-                        "margin-desktop": "32px",
-                        "container-max": "1440px",
-                        "sidebar-width": "280px",
-                        "gutter": "24px",
-                        "base-unit": "4px"
-                    },
-                    "fontFamily": {
-                        "headline-md": ["Geist"],
-                        "mono-code": ["JetBrains Mono"],
-                        "display-lg-mobile": ["Geist"],
-                        "label-md": ["Geist"],
-                        "display-lg": ["Geist"],
-                        "body-sm": ["Geist"],
-                        "body-base": ["Geist"]
-                    }
-                }
-            }
-        }
-    </script>
-<style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 10px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-        .lead-drawer {
-            transform: translateX(100%);
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .lead-drawer.open {
-            transform: translateX(0);
-        }
-    </style>
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestão de Leads | AIBusinessBot</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7f7b21d9e997b938===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sidebar-bg': '#0F172A',
+        'sidebar-surface': '#1E293B',
+        'sidebar-text': '#94A3B8',
+        'sidebar-active': '#FFFFFF',
+        'success': '#006E4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#004730',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'primary': '#002B92',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#003EC7',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#4E5B92',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DDE1FF',
+        'on-secondary-container': '#1E2D61',
+        'tertiary': '#005338',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#006E4B',
+        'on-tertiary-container': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FBF8FF',
+        'on-background': '#1A1B23',
+        'surface': '#FBF8FF',
+        'surface-dim': '#D9D9E4',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F2FE',
+        'surface-container': '#EDEDF8',
+        'surface-container-high': '#E8E7F3',
+        'surface-container-highest': '#E2E1ED',
+        'on-surface': '#1A1B23',
+        'surface-variant': '#E0E1F3',
+        'on-surface-variant': '#434654',
+        'outline': '#747686',
+        'outline-variant': '#C4C5D7',
+        'inverse-surface': '#0F172A',
+        'inverse-on-surface': '#F0F0FB',
+        'inverse-primary': '#B7C4FF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-base': ['15px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '0.05em', fontWeight: '600' }],
+        'mono-code': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
 </head>
-<body class="bg-background font-body-base text-on-background overflow-hidden">
-<!-- SideNavBar (Shared Component) -->
-<aside class="fixed left-0 top-0 bottom-0 flex flex-col w-[280px] z-50 bg-inverse-surface dark:bg-inverse-surface shadow-md">
-<div class="p-6">
-<h1 class="font-headline-md text-headline-md font-bold text-white mb-1">AIBusinessBot</h1>
-<p class="text-slate-400 font-label-md text-label-md">Enterprise Tier</p>
-</div>
-<nav class="flex-1 px-4 space-y-1 overflow-y-auto custom-scrollbar">
-<a class="flex items-center gap-3 px-4 py-3 text-slate-400 font-body-sm text-body-sm hover:bg-on-secondary-fixed-variant hover:text-white transition-colors" href="#">
-<span class="material-symbols-outlined">dashboard</span> Dashboard
-            </a>
-<a class="flex items-center gap-3 px-4 py-3 text-white bg-primary-container rounded-lg font-body-sm text-body-sm transition-colors scale-[0.98]" href="#">
-<span class="material-symbols-outlined">forum</span> Chat IA
-            </a>
-<a class="flex items-center gap-3 px-4 py-3 text-slate-400 font-body-sm text-body-sm hover:bg-on-secondary-fixed-variant hover:text-white transition-colors" href="#">
-<span class="material-symbols-outlined">history</span> Histórico
-            </a>
-<a class="flex items-center gap-3 px-4 py-3 text-slate-400 font-body-sm text-body-sm hover:bg-on-secondary-fixed-variant hover:text-white transition-colors" href="#">
-<span class="material-symbols-outlined">settings</span> Configurações
-            </a>
-<a class="flex items-center gap-3 px-4 py-3 text-slate-400 font-body-sm text-body-sm hover:bg-on-secondary-fixed-variant hover:text-white transition-colors" href="#">
-<span class="material-symbols-outlined">admin_panel_settings</span> Admin
-            </a>
-<a class="flex items-center gap-3 px-4 py-3 text-slate-400 font-body-sm text-body-sm hover:bg-on-secondary-fixed-variant hover:text-white transition-colors" href="#">
-<span class="material-symbols-outlined">account_circle</span> Perfil
-            </a>
-</nav>
-<div class="p-6">
-<button class="w-full py-3 px-4 bg-tertiary-container text-white font-label-md text-label-md rounded-xl hover:opacity-90 transition-all flex items-center justify-center gap-2">
-<span class="material-symbols-outlined text-[18px]">upgrade</span> Upgrade Plan
-            </button>
-</div>
-</aside>
-<!-- Main Content Area -->
-<main class="ml-[280px] w-[calc(100%-280px)] h-screen flex flex-col overflow-hidden">
-<!-- TopNavBar (Shared Component) -->
-<header class="flex justify-between items-center h-16 px-margin-desktop bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline shadow-sm z-40">
-<div class="flex items-center gap-4 flex-1">
-<div class="relative w-full max-w-md">
-<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
-<input class="w-full bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 font-body-sm text-body-sm focus:ring-2 focus:ring-primary" placeholder="Pesquisar leads, empresas ou tags..." type="text"/>
-</div>
-</div>
-<div class="flex items-center gap-4">
-<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
-<span class="material-symbols-outlined">notifications</span>
-</button>
-<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
-<span class="material-symbols-outlined">help</span>
-</button>
-<div class="h-8 w-px bg-outline-variant mx-2"></div>
-<div class="flex items-center gap-3">
-<div class="text-right">
-<p class="font-label-md text-label-md text-on-surface">Alex Ribeiro</p>
-<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Manager</p>
-</div>
-<img alt="User Avatar" class="w-10 h-10 rounded-full border border-outline-variant object-cover" data-alt="A professional headshot of a corporate manager in a modern office setting. The person has a friendly but authoritative expression, wearing a tailored navy suit. The background is a softly blurred high-tech workspace with glass partitions and soft, clean-tech lighting, maintaining a premium light-mode corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0CzfYp8JI4Hu4pbXtjMPeCixTDtSr9tSUChYwMRn7CxxWbHSayrvje_0oQmGMMqlgxqaQEhjoEm8f2q39QLpJ3xmIiQ5fa4IZnB8CRKiHflmfT4LC8o4t8Jm9EMs5yzAu4hPgRNEQNvClU0FTj94lGc57SOn_pRhl46jm6G5TzZ_wfVP6afME6XzmaHAPg3w2Ku3oLip9YSRvc_UAIHMdJ7oKXJ1EYHTS3y39TzJ3EPKKpvxhH_oA8Q"/>
-</div>
-</div>
-</header>
-<!-- Content Canvas -->
-<div class="flex-1 overflow-y-auto p-margin-desktop space-y-8 custom-scrollbar">
-<!-- Page Header -->
-<section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-<div>
-<h2 class="font-headline-md text-headline-md text-on-surface">Gestão de Leads</h2>
-<p class="text-on-surface-variant font-body-sm text-body-sm mt-1">Visualize, filtre e gerencie seus prospects qualificados por IA.</p>
-</div>
-<div class="flex items-center gap-3">
-<button class="px-5 py-2.5 rounded-xl border border-outline-variant bg-surface text-on-surface font-label-md text-label-md flex items-center gap-2 hover:bg-surface-container-low transition-colors">
-<span class="material-symbols-outlined text-[20px]">download</span> Exportar CSV
-                    </button>
-<button class="px-5 py-2.5 rounded-xl bg-primary text-white font-label-md text-label-md flex items-center gap-2 hover:shadow-lg hover:opacity-90 transition-all active:scale-[0.98]">
-<span class="material-symbols-outlined text-[20px]">person_add</span> Novo Lead
-                    </button>
-</div>
-</section>
-<!-- Metrics Row -->
-<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
-<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm flex items-center gap-4">
-<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">groups</span>
-</div>
-<div>
-<p class="text-on-surface-variant font-label-md text-label-md">Total Leads</p>
-<h3 class="font-headline-md text-headline-md text-on-surface">1,284</h3>
-</div>
-</div>
-<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm flex items-center gap-4">
-<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified</span>
-</div>
-<div>
-<p class="text-on-surface-variant font-label-md text-label-md">Qualificados</p>
-<h3 class="font-headline-md text-headline-md text-on-surface">856</h3>
-</div>
-</div>
-<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm flex items-center gap-4">
-<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
-</div>
-<div>
-<p class="text-on-surface-variant font-label-md text-label-md">Taxa de Conversão</p>
-<h3 class="font-headline-md text-headline-md text-on-surface">24%</h3>
-</div>
-</div>
-<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm flex items-center gap-4">
-<div class="w-12 h-12 rounded-full bg-error-container flex items-center justify-center text-error">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">trending_up</span>
-</div>
-<div>
-<p class="text-on-surface-variant font-label-md text-label-md">Novos Leads (Hoje)</p>
-<div class="flex items-center gap-2">
-<h3 class="font-headline-md text-headline-md text-on-surface">+12</h3>
-<span class="bg-tertiary-container text-[10px] text-white px-1.5 rounded-full">+5%</span>
-</div>
-</div>
-</div>
-</section>
-<!-- Filters Bar -->
-<section class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant shadow-sm flex flex-col md:flex-row items-center gap-4">
-<div class="flex items-center gap-3 flex-1 w-full">
-<select class="bg-surface-container-low border-none rounded-lg font-body-sm text-body-sm py-2 pl-3 pr-8 focus:ring-2 focus:ring-primary min-w-[140px]">
-<option>Status: Todos</option>
-<option>Novo</option>
-<option>Em Qualificação</option>
-<option>Qualificado</option>
-<option>Perdido</option>
-</select>
-<select class="bg-surface-container-low border-none rounded-lg font-body-sm text-body-sm py-2 pl-3 pr-8 focus:ring-2 focus:ring-primary min-w-[140px]">
-<option>Data: Últimos 30 dias</option>
-<option>Hoje</option>
-<option>Esta Semana</option>
-<option>Este Mês</option>
-</select>
-<button class="p-2 bg-surface-container-low rounded-lg text-on-surface-variant hover:text-primary">
-<span class="material-symbols-outlined">filter_list</span>
-</button>
-</div>
-<div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
-<span>Organizar por:</span>
-<button class="flex items-center gap-1 font-bold text-primary">
-                        Score IA <span class="material-symbols-outlined text-[16px]">arrow_downward</span>
-</button>
-</div>
-</section>
-<!-- Main Table Section -->
-<section class="bg-surface-container-lowest rounded-2xl border border-outline-variant shadow-sm overflow-hidden flex flex-col">
-<div class="overflow-x-auto">
-<table class="w-full text-left border-collapse">
-<thead>
-<tr class="bg-surface-container-low border-b border-outline-variant">
-<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Nome do Lead</th>
-<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Empresa</th>
-<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Valor Estimado</th>
-<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Status</th>
-<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Score de IA</th>
-<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right">Ações</th>
-</tr>
-</thead>
-<tbody class="divide-y divide-outline-variant">
-<!-- Row 1 -->
-<tr class="hover:bg-surface-container-low transition-colors cursor-pointer" onclick="toggleDrawer()">
-<td class="px-6 py-4">
-<div class="flex items-center gap-3">
-<img alt="Lead Avatar" class="w-9 h-9 rounded-full object-cover" data-alt="Close-up portrait of a professional male business executive in his 30s. He is wearing a minimalist grey sweater in a bright, clean-tech studio with soft blue ambient lighting. The style is sharp, focused, and corporate modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTvfJok8p-qaqpploU2x6KFnRDYLsrw0zXaCXO1MYwVcE2yCd0I8YJ9AFdHUG7JRSz2Wj9ZvJsb2XyObk3UtX1OischjkGb21ToCgiU-VDTpu3t_ykx4U8qAWmKFMc-ahtDfv5zzFhA9PB7qajRKuNwQkDBnI2M5DpfvyerA2mZRGdKXbWYuB6kwI0EPBNU7zb0noA9zsdkqhUbskeIbEGQEQvgDyz0TdC5cD0GrQeThWNe9Haoryp4A"/>
-<div>
-<p class="font-label-md text-label-md text-on-surface">Ricardo Thompson</p>
-<p class="text-[12px] text-on-surface-variant">ricardo@thompson.com</p>
-</div>
-</div>
-</td>
-<td class="px-6 py-4 text-on-surface font-body-sm text-body-sm">Thompson Group</td>
-<td class="px-6 py-4 text-on-surface font-body-sm text-body-sm">R$ 45.000,00</td>
-<td class="px-6 py-4">
-<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-md text-label-md bg-tertiary-fixed text-on-tertiary-fixed-variant">
-                                        Qualificado
-                                    </span>
-</td>
-<td class="px-6 py-4">
-<div class="flex items-center gap-2 w-32">
-<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
-<div class="h-full bg-tertiary-container" style="width: 92%"></div>
-</div>
-<span class="font-mono-code text-mono-code text-tertiary">92</span>
-</div>
-</td>
-<td class="px-6 py-4 text-right">
-<button class="p-1.5 text-on-surface-variant hover:text-primary">
-<span class="material-symbols-outlined">more_vert</span>
-</button>
-</td>
-</tr>
-<!-- Row 2 -->
-<tr class="hover:bg-surface-container-low transition-colors cursor-pointer" onclick="toggleDrawer()">
-<td class="px-6 py-4">
-<div class="flex items-center gap-3">
-<img alt="Lead Avatar" class="w-9 h-9 rounded-full object-cover" data-alt="Professional woman in business attire, smiling confidently in a modern glass-walled office environment. High-key natural lighting, sophisticated corporate aesthetic, soft colors emphasizing clarity and intelligence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5dPjtFLROOKzT7ZtS0kQTHjqRrUM5zqoZy5V4hUn6t4nDb-3bHfm2q9D1zbRFie5jUIA7pn4FKPjin3HCgkTJY4VDLJV1Lw1QhoOqjT8AaBI90HxxbGm3dfTTlBlHpG6zpOockLnIbWfTosjzEUnMAqKQ0UFP2x3x1RmN3Ouoa_-6RrDyXXuSVzYdAPRCjA0q946irkHqL3s8iJ7wrl8rOQHWCF5zT4w72TqQmjWrPjDx_IkFmCrDGg"/>
-<div>
-<p class="font-label-md text-label-md text-on-surface">Sarah Miller</p>
-<p class="text-[12px] text-on-surface-variant">sarah.m@globaltech.io</p>
-</div>
-</div>
-</td>
-<td class="px-6 py-4 text-on-surface font-body-sm text-body-sm">Global Tech</td>
-<td class="px-6 py-4 text-on-surface font-body-sm text-body-sm">R$ 120.000,00</td>
-<td class="px-6 py-4">
-<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-md text-label-md bg-secondary-fixed text-on-secondary-fixed-variant">
-                                        Em Qualificação
-                                    </span>
-</td>
-<td class="px-6 py-4">
-<div class="flex items-center gap-2 w-32">
-<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
-<div class="h-full bg-primary-container" style="width: 78%"></div>
-</div>
-<span class="font-mono-code text-mono-code text-primary">78</span>
-</div>
-</td>
-<td class="px-6 py-4 text-right">
-<button class="p-1.5 text-on-surface-variant hover:text-primary">
-<span class="material-symbols-outlined">more_vert</span>
-</button>
-</td>
-</tr>
-<!-- Row 3 -->
-<tr class="hover:bg-surface-container-low transition-colors cursor-pointer" onclick="toggleDrawer()">
-<td class="px-6 py-4">
-<div class="flex items-center gap-3">
-<div class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant font-bold">JD</div>
-<div>
-<p class="font-label-md text-label-md text-on-surface">James Dalton</p>
-<p class="text-[12px] text-on-surface-variant">james@dalton.co</p>
-</div>
-</div>
-</td>
-<td class="px-6 py-4 text-on-surface font-body-sm text-body-sm">Dalton & Sons</td>
-<td class="px-6 py-4 text-on-surface font-body-sm text-body-sm">R$ 12.500,00</td>
-<td class="px-6 py-4">
-<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-md text-label-md bg-primary-fixed text-primary">
-                                        Novo
-                                    </span>
-</td>
-<td class="px-6 py-4">
-<div class="flex items-center gap-2 w-32">
-<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
-<div class="h-full bg-outline" style="width: 45%"></div>
-</div>
-<span class="font-mono-code text-mono-code text-on-surface-variant">45</span>
-</div>
-</td>
-<td class="px-6 py-4 text-right">
-<button class="p-1.5 text-on-surface-variant hover:text-primary">
-<span class="material-symbols-outlined">more_vert</span>
-</button>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-<!-- Pagination Footer -->
-<div class="px-6 py-4 bg-surface border-t border-outline-variant flex items-center justify-between">
-<p class="font-body-sm text-body-sm text-on-surface-variant">Mostrando <span class="font-bold text-on-surface">1-10</span> de <span class="font-bold text-on-surface">1.284</span> leads</p>
-<div class="flex items-center gap-2">
-<button class="p-2 rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-low disabled:opacity-50" disabled="">
-<span class="material-symbols-outlined">chevron_left</span>
-</button>
-<button class="w-10 h-10 rounded-lg bg-primary text-white font-label-md text-label-md">1</button>
-<button class="w-10 h-10 rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container-low font-label-md text-label-md">2</button>
-<button class="w-10 h-10 rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container-low font-label-md text-label-md">3</button>
-<span class="text-on-surface-variant">...</span>
-<button class="w-10 h-10 rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container-low font-label-md text-label-md">128</button>
-<button class="p-2 rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-low">
-<span class="material-symbols-outlined">chevron_right</span>
-</button>
-</div>
-</div>
-</section>
-</div>
-</main>
-<!-- Details Sidebar Drawer -->
-<div class="fixed top-0 right-0 h-full w-[400px] bg-white shadow-2xl z-[100] lead-drawer border-l border-outline-variant" id="lead-drawer">
-<div class="h-full flex flex-col">
-<div class="p-6 border-b border-outline-variant flex items-center justify-between">
-<h3 class="font-headline-md text-headline-md text-on-surface">Detalhes do Lead</h3>
-<button class="p-2 text-on-surface-variant hover:text-error transition-colors" onclick="toggleDrawer()">
-<span class="material-symbols-outlined">close</span>
-</button>
-</div>
-<div class="flex-1 overflow-y-auto p-6 space-y-8 custom-scrollbar">
-<!-- Profile Summary -->
-<div class="text-center">
-<img alt="Lead Large Avatar" class="w-24 h-24 rounded-2xl mx-auto object-cover border-4 border-surface-container mb-4" data-alt="High-resolution close-up portrait of a professional corporate lead. The image has crisp detail, soft shadows, and a clean white background. The subject is wearing business formal attire, representing success and professionalism in a modern tech-driven corporate environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz6-be5gpETw94dfOg0e5kx9JaGDnefi5UjB_3h-trsJtVTKUq1m9T5LiZfe2FpF2AVrLyVIPu9zJOpolnLyNzeVNAx3PvmDTVDaVTDlVkGliJUBSLD6TWbB-m11WzUH3ozhyhiK-Ruti-B_kUUXq0U6ZKftzYr_bcgIzyG-3dXpNr38lu55lTi0SUi4VpWLevErwcBASPTqWADGl_ncJrRf7MtdLfbpuk_nN4ibMrnJ8COwPmV9ysvA"/>
-<h4 class="font-headline-md text-headline-md text-on-surface">Ricardo Thompson</h4>
-<p class="text-on-surface-variant font-body-sm text-body-sm">CEO na Thompson Group</p>
-<div class="mt-4 flex justify-center gap-2">
-<span class="bg-tertiary-container text-white text-[10px] px-3 py-1 rounded-full uppercase font-bold tracking-widest">Score IA 92</span>
-<span class="bg-primary-fixed text-primary text-[10px] px-3 py-1 rounded-full uppercase font-bold tracking-widest">Enterprise</span>
-</div>
-</div>
-<!-- AI Insights Section -->
-<div class="bg-surface-container-low p-5 rounded-2xl border border-outline-variant">
-<div class="flex items-center gap-2 text-primary mb-3">
-<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
-<h5 class="font-label-md text-label-md uppercase tracking-wider">Insights da IA</h5>
-</div>
-<p class="text-on-surface font-body-sm text-body-sm leading-relaxed italic">
-                        "Lead demonstrou alto interesse em automação de workflow. Mencionou explicitamente a necessidade de integrar com sistemas legados da Thompson Group. Probabilidade de fechamento nos próximos 30 dias: <span class="font-bold">88%</span>."
-                    </p>
-</div>
-<!-- Contact & Info -->
-<div class="space-y-4">
-<div>
-<label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest block mb-1">Contato</label>
-<div class="flex items-center gap-3 p-3 rounded-xl bg-surface border border-outline-variant">
-<span class="material-symbols-outlined text-primary">mail</span>
-<span class="font-mono-code text-mono-code text-on-surface">ricardo@thompson.com</span>
-</div>
-</div>
-<div>
-<label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest block mb-1">Telefone</label>
-<div class="flex items-center gap-3 p-3 rounded-xl bg-surface border border-outline-variant">
-<span class="material-symbols-outlined text-primary">call</span>
-<span class="font-mono-code text-mono-code text-on-surface">+55 11 99823-4421</span>
-</div>
-</div>
-</div>
-<!-- Activity Timeline -->
-<div>
-<label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest block mb-4">Atividade Recente</label>
-<div class="space-y-6 relative before:absolute before:left-3 before:top-1 before:bottom-1 before:w-px before:bg-outline-variant">
-<div class="relative pl-9">
-<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary z-10">
-<span class="material-symbols-outlined text-[14px]">check</span>
-</div>
-<p class="font-label-md text-label-md text-on-surface">Email de Qualificação Enviado</p>
-<p class="text-[12px] text-on-surface-variant">Hoje, 14:30</p>
-</div>
-<div class="relative pl-9">
-<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-primary-fixed flex items-center justify-center text-primary z-10">
-<span class="material-symbols-outlined text-[14px]">chat</span>
-</div>
-<p class="font-label-md text-label-md text-on-surface">Conversa no Chat Bot Finalizada</p>
-<p class="text-[12px] text-on-surface-variant">Hoje, 11:15</p>
-</div>
-<div class="relative pl-9">
-<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary z-10">
-<span class="material-symbols-outlined text-[14px]">visibility</span>
-</div>
-<p class="font-label-md text-label-md text-on-surface">Visualizou página de Preços</p>
-<p class="text-[12px] text-on-surface-variant">Ontem, 16:45</p>
-</div>
-</div>
-</div>
-</div>
-<div class="p-6 border-t border-outline-variant grid grid-cols-2 gap-3">
-<button class="py-3 rounded-xl border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container-low transition-colors">Ver Perfil Completo</button>
-<button class="py-3 rounded-xl bg-primary text-white font-label-md text-label-md hover:shadow-lg transition-all active:scale-95">Iniciar Reunião</button>
-</div>
-</div>
-</div>
-<!-- Overlay for Drawer -->
-<div class="fixed inset-0 bg-black/20 backdrop-blur-[2px] z-[90] hidden opacity-0 transition-opacity duration-300" id="overlay" onclick="toggleDrawer()"></div>
-<script>
-        function toggleDrawer() {
-            const drawer = document.getElementById('lead-drawer');
-            const overlay = document.getElementById('overlay');
-            
-            if (drawer.classList.contains('open')) {
-                drawer.classList.remove('open');
-                overlay.classList.add('hidden');
-                overlay.classList.remove('opacity-100');
-            } else {
-                drawer.classList.add('open');
-                overlay.classList.remove('hidden');
-                setTimeout(() => {
-                    overlay.classList.add('opacity-100');
-                }, 10);
-            }
-        }
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-        // Active State Logic for Navigation
-        // Path: leads.html maps to a logic of navigation
-        // Since we are generating the "Gestão de Leads" (Dashboard-like top level)
-        // I will keep the SideNavBar as provided in the shell.
-    </script>
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-inverse-surface/50 z-40 hidden lg:hidden"></div>
+
+  <!-- Shared SideNavBar -->
+  <aside id="appSidebar" class="fixed lg:sticky top-0 left-0 z-50 w-64 min-h-[1024px] bg-sidebar-bg text-sidebar-text flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div>
+      <div class="p-gutter-lg border-b border-sidebar-surface flex items-center justify-between">
+        <a href="../landing/index.html" class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md">smart_toy</span>
+          </div>
+          <div>
+            <p class="font-headline text-title-md text-sidebar-active leading-tight">AIBusinessBot</p>
+            <p class="font-label text-label-md text-sidebar-text">Enterprise PRO</p>
+          </div>
+        </a>
+        <button type="button" onclick="toggleSidebar()" class="lg:hidden text-sidebar-text hover:text-sidebar-active" aria-label="Fechar menu">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <nav class="p-gutter-md space-y-gutter-xs" aria-label="Navegação principal">
+        <a href="../dashboard/dashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-sidebar-text hover:bg-sidebar-surface hover:text-sidebar-active font-label text-label-lg transition duration-state-change">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../leads/leads.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+          <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">groups</span>
+          <span>Gestão de Leads</span>
+        </a>
+        <a href="../insights/insights.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-sidebar-text hover:bg-sidebar-surface hover:text-sidebar-active font-label text-label-lg transition duration-state-change">
+          <span class="material-symbols-outlined">insights</span>
+          <span>Insights de IA</span>
+        </a>
+        <a href="../dashboard/dashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-sidebar-text hover:bg-sidebar-surface hover:text-sidebar-active font-label text-label-lg transition duration-state-change">
+          <span class="material-symbols-outlined">forum</span>
+          <span>Chat IA</span>
+        </a>
+        <a href="../landing/index.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-sidebar-text hover:bg-sidebar-surface hover:text-sidebar-active font-label text-label-lg transition duration-state-change">
+          <span class="material-symbols-outlined">public</span>
+          <span>Site Público</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-gutter-md border-t border-sidebar-surface">
+      <a href="../dashboard/dashboard.html" class="w-full py-gutter-sm px-gutter-md rounded bg-tertiary-container text-on-tertiary-container font-label text-label-lg flex items-center justify-center gap-gutter-xs hover:opacity-90 transition duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+        <span>Gerenciar Plano</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Shell -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Shared TopNavBar -->
+    <header class="sticky top-0 z-30 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md flex-1">
+        <button type="button" onclick="toggleSidebar()" class="lg:hidden p-gutter-xs rounded text-on-surface-variant hover:bg-surface-container" aria-label="Abrir menu">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+        <div class="relative w-full max-w-sm">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-title-md">search</span>
+          <input id="leadSearch" type="text" oninput="renderLeads()" placeholder="Pesquisar leads, empresas ou e-mail..." class="w-full pl-10 pr-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <button type="button" onclick="showToast(&#39;Sincronização com CRM atualizada agora.&#39;)" class="p-gutter-xs rounded-full text-on-surface-variant hover:bg-surface-container hover:text-primary transition duration-state-change" aria-label="Notificações">
+          <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-outline-variant">
+          <div class="text-right hidden sm:block">
+            <p class="font-label text-label-lg text-on-surface leading-tight">Alex Ribeiro</p>
+            <p class="font-label text-label-md text-on-surface-variant">Gerente de Receita</p>
+          </div>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwzM4OgBBkccW2en_cvTOTzzZNn5K5hGOL--0E3kVCexxRuQFx37TnFKy1vjfOA0WYk98Vn8B22hP8syD1krUF8mdvjqos6IxgHt9L5uupZ5TWi3Kuf-dMHohkJ9Al6WjkjVTKSI1Kpg9w6K-FOLwT1pdz05Nt59u7opF5pDA6rlHh7bj2CwzK_o_19UChezl64HoAq1UUhK2ErkNUSAXErjBTkNLXeRHFkoxceMC-HKWRoJw" alt="Alex Ribeiro" class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-stitch-original-src="2e91f983661116f9===../../images/avatar_alex.jpg">
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-gutter-md lg:p-gutter-xl pb-24 max-w-7xl w-full mx-auto space-y-gutter-lg">
+      <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Gestão de Leads</h1>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Visualize, filtre e qualifique oportunidades priorizadas pelo motor preditivo.</p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="exportCsv()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low transition duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg">Exportar CSV</span>
+          </button>
+          <button type="button" onclick="document.getElementById(&#39;newLeadModal&#39;).showModal()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-primary-container transition duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg">Novo Lead</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Metrics Row -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+        <article class="bg-surface-container-lowest p-gutter-lg rounded-md border border-outline-variant shadow-sm flex items-center gap-gutter-md">
+          <div class="w-12 h-12 rounded-full bg-secondary-container text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">groups</span>
+          </div>
+          <div>
+            <p class="font-label text-label-md uppercase text-on-surface-variant">Total de Leads</p>
+            <h2 id="kpiTotal" class="font-headline text-headline-md text-on-surface tabular-nums">6</h2>
+          </div>
+        </article>
+        <article class="bg-surface-container-lowest p-gutter-lg rounded-md border border-outline-variant shadow-sm flex items-center gap-gutter-md">
+          <div class="w-12 h-12 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+            <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+          </div>
+          <div>
+            <p class="font-label text-label-md uppercase text-on-surface-variant">Qualificados</p>
+            <h2 id="kpiQualified" class="font-headline text-headline-md text-on-surface tabular-nums">3</h2>
+          </div>
+        </article>
+        <article class="bg-surface-container-lowest p-gutter-lg rounded-md border border-outline-variant shadow-sm flex items-center gap-gutter-md">
+          <div class="w-12 h-12 rounded-full bg-surface-container text-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">analytics</span>
+          </div>
+          <div>
+            <p class="font-label text-label-md uppercase text-on-surface-variant">Taxa de Conversão</p>
+            <h2 id="kpiRate" class="font-headline text-headline-md text-on-surface tabular-nums">50,0%</h2>
+          </div>
+        </article>
+        <article class="bg-surface-container-lowest p-gutter-lg rounded-md border border-outline-variant shadow-sm flex items-center gap-gutter-md">
+          <div class="w-12 h-12 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center">
+            <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">bolt</span>
+          </div>
+          <div>
+            <p class="font-label text-label-md uppercase text-on-surface-variant">Score Médio IA</p>
+            <h2 id="kpiAvgScore" class="font-headline text-headline-md text-on-surface tabular-nums">84</h2>
+          </div>
+        </article>
+      </section>
+
+      <!-- Filters Bar -->
+      <section class="bg-surface-container-lowest p-gutter-md rounded-md border border-outline-variant shadow-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <select id="statusFilter" onchange="renderLeads()" class="rounded border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+            <option value="Todos">Status: Todos</option>
+            <option value="Novo">Novo</option>
+            <option value="Em Qualificação">Em Qualificação</option>
+            <option value="Qualificado">Qualificado</option>
+            <option value="Perdido">Perdido</option>
+          </select>
+          <button type="button" onclick="toggleSort()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-outline-variant bg-surface-container-low font-label text-label-lg text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined text-body-base" aria-hidden="true">swap_vert</span>
+            <span id="sortLabel">Ordenar: Maior Score</span>
+          </button>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant tabular-nums" id="leadCountLabel">Exibindo 6 leads</p>
+      </section>
+
+      <!-- Leads Table -->
+      <section data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-surface-container-lowest rounded-md border border-outline-variant shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase text-on-surface-variant">Lead / Empresa</th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase text-on-surface-variant">E-mail</th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase text-on-surface-variant">AI Score</th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase text-on-surface-variant">Status</th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase text-on-surface-variant text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="leadsTableBody" class="divide-y divide-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- New Lead Modal -->
+  <dialog id="newLeadModal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="bg-surface-container-lowest text-on-surface rounded-lg border border-outline-variant shadow-xl p-0 max-w-md w-full backdrop:bg-inverse-surface/50">
+    <header class="flex items-start justify-between p-gutter-lg border-b border-outline-variant">
+      <div>
+        <h2 class="font-headline text-headline-md text-on-surface">Cadastrar Novo Lead</h2>
+        <p class="font-body text-body-sm text-on-surface-variant">A pontuação preditiva será calculada automaticamente.</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;newLeadModal&#39;).close()" aria-label="Fechar" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </header>
+    <form onsubmit="addNewLead(event)" class="p-gutter-lg space-y-gutter-md">
+      <div>
+        <label for="leadName" class="block font-label text-label-lg mb-gutter-xs">Nome Completo</label>
+        <input id="leadName" type="text" required placeholder="Ex: Fernanda Lima" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-sm focus:border-primary focus:ring-primary">
+      </div>
+      <div>
+        <label for="leadCompany" class="block font-label text-label-lg mb-gutter-xs">Empresa</label>
+        <input id="leadCompany" type="text" required placeholder="Ex: Stone Pagamentos" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-sm focus:border-primary focus:ring-primary">
+      </div>
+      <div>
+        <label for="leadEmail" class="block font-label text-label-lg mb-gutter-xs">E-mail Corporativo</label>
+        <input id="leadEmail" type="email" required placeholder="fernanda@empresa.com.br" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-sm focus:border-primary focus:ring-primary">
+      </div>
+      <div>
+        <label for="leadStatus" class="block font-label text-label-lg mb-gutter-xs">Estágio Inicial</label>
+        <select id="leadStatus" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-sm focus:border-primary focus:ring-primary">
+          <option value="Novo">Novo</option>
+          <option value="Em Qualificação">Em Qualificação</option>
+          <option value="Qualificado">Qualificado</option>
+        </select>
+      </div>
+      <div class="flex justify-end gap-gutter-sm pt-gutter-sm">
+        <button type="button" onclick="document.getElementById(&#39;newLeadModal&#39;).close()" class="px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest font-label text-label-lg">Cancelar</button>
+        <button type="submit" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg">Salvar Lead</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Lead Detail Drawer -->
+  <div id="leadDrawerBackdrop" onclick="closeDrawer()" class="fixed inset-0 bg-inverse-surface/40 z-40 hidden"></div>
+  <aside id="leadDrawer" class="fixed top-0 right-0 z-50 w-full max-w-md min-h-[1024px] bg-surface-container-lowest border-l border-outline-variant shadow-xl translate-x-full transition-transform duration-surface-enter flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div>
+      <header class="p-gutter-lg border-b border-outline-variant flex items-start justify-between">
+        <div>
+          <span class="font-label text-label-md uppercase text-primary">Ficha do Prospect</span>
+          <h2 id="drawerName" class="font-headline text-headline-md text-on-surface mt-gutter-xs">Nome</h2>
+          <p id="drawerCompany" class="font-body text-body-sm text-on-surface-variant">Empresa</p>
+        </div>
+        <button type="button" onclick="closeDrawer()" aria-label="Fechar painel" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </header>
+      <div class="p-gutter-lg space-y-gutter-lg">
+        <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex items-center justify-between">
+          <div>
+            <p class="font-label text-label-md uppercase text-on-surface-variant">AI Lead Score</p>
+            <p id="drawerScore" class="font-headline text-headline-lg text-primary tabular-nums">94/100</p>
+          </div>
+          <span class="material-symbols-outlined text-headline-lg text-primary">auto_awesome</span>
+        </div>
+
+        <div>
+          <label for="drawerStatusSelect" class="block font-label text-label-lg text-on-surface mb-gutter-xs">Alterar Status no Funil</label>
+          <select id="drawerStatusSelect" onchange="updateLeadStatus(this.value)" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-sm focus:border-primary focus:ring-primary">
+            <option value="Novo">Novo</option>
+            <option value="Em Qualificação">Em Qualificação</option>
+            <option value="Qualificado">Qualificado</option>
+            <option value="Perdido">Perdido</option>
+          </select>
+        </div>
+
+        <div>
+          <p class="font-label text-label-md uppercase text-on-surface-variant mb-gutter-xs">Resumo Gerado pela IA</p>
+          <p id="drawerNotes" class="font-body text-body-sm text-on-surface bg-surface p-gutter-md rounded border border-outline-variant"></p>
+        </div>
+      </div>
+    </div>
+    <footer class="p-gutter-lg border-t border-outline-variant bg-surface-container-low flex gap-gutter-sm">
+      <button type="button" onclick="triggerFollowUp()" class="flex-1 py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition duration-state-change">
+        Disparar Follow-up IA
+      </button>
+    </footer>
+  </aside>
+
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden px-gutter-lg py-gutter-sm rounded bg-sidebar-bg text-sidebar-active font-label text-label-lg shadow-lg"></div>
+
+  <script>
+    let leads = [
+      { id: 1, name: 'Mariana Costa', company: 'Vtex Enterprise Brasil', email: 'mariana.costa@vtex.com.br', score: 94, status: 'Qualificado', notes: 'Solicitou proposta para 120 licenças e integração com Salesforce.' },
+      { id: 2, name: 'Rafael Nogueira', company: 'Grupo Soma Tech', email: 'rafael@gruposoma.com.br', score: 89, status: 'Qualificado', notes: 'Alto engajamento no simulador; busca automação de WhatsApp.' },
+      { id: 3, name: 'Henrique Almeida', company: 'Banco Inter B2B', email: 'h.almeida@inter.co', score: 91, status: 'Qualificado', notes: 'Decisor financeiro aprovado. Aguardando reunião de SLA.' },
+      { id: 4, name: 'Camila Duarte', company: 'Loggi Corporativo', email: 'camila.duarte@loggi.com', score: 76, status: 'Em Qualificação', notes: 'Avaliando volume de mensagens mensais da operação logística.' },
+      { id: 5, name: 'Lucas Mendes', company: 'Nuvemshop Partners', email: 'lucas@nuvemshop.com.br', score: 82, status: 'Em Qualificação', notes: 'Interesse no módulo AI Strategy Lab para equipe comercial.' },
+      { id: 6, name: 'Beatriz Vasconcelos', company: 'RD Station Labs', email: 'beatriz.v@rdstation.com', score: 69, status: 'Novo', notes: 'Lead capturado via formulário institucional hoje às 08h15.' }
+    ];
+
+    let sortDesc = true;
+    let activeLeadId = null;
+
+    function toggleSidebar() {
+      document.getElementById('appSidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.toggle('hidden');
+    }
+
+    function statusBadgeClass(status) {
+      if (status === 'Qualificado') return 'bg-success-container text-on-success-container';
+      if (status === 'Em Qualificação') return 'bg-secondary-container text-on-secondary-container';
+      if (status === 'Perdido') return 'bg-error-container text-on-error-container';
+      return 'bg-warning-container text-on-warning-container';
+    }
+
+    function updateKpis() {
+      const total = leads.length;
+      const qualified = leads.filter(l => l.status === 'Qualificado').length;
+      const rate = total ? ((qualified / total) * 100).toFixed(1).replace('.', ',') + '%' : '0%';
+      const avg = total ? Math.round(leads.reduce((acc, l) => acc + l.score, 0) / total) : 0;
+      document.getElementById('kpiTotal').textContent = total;
+      document.getElementById('kpiQualified').textContent = qualified;
+      document.getElementById('kpiRate').textContent = rate;
+      document.getElementById('kpiAvgScore').textContent = avg;
+    }
+
+    function renderLeads() {
+      const q = document.getElementById('leadSearch').value.toLowerCase();
+      const status = document.getElementById('statusFilter').value;
+      const filtered = leads
+        .filter(l => (status === 'Todos' || l.status === status))
+        .filter(l => l.name.toLowerCase().includes(q) || l.company.toLowerCase().includes(q) || l.email.toLowerCase().includes(q))
+        .sort((a, b) => sortDesc ? b.score - a.score : a.score - b.score);
+
+      document.getElementById('leadCountLabel').textContent = `Exibindo ${filtered.length} de ${leads.length} leads`;
+      const tbody = document.getElementById('leadsTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="px-gutter-lg py-gutter-xl text-center font-body text-body-sm text-on-surface-variant">Nenhum lead encontrado para os filtros atuais.</td></tr>`;
+      } else {
+        tbody.innerHTML = filtered.map(l => `
+          <tr class="hover:bg-surface-container-low transition duration-state-change">
+            <td class="px-gutter-lg py-gutter-md">
+              <p class="font-title text-title-md text-on-surface">${l.name}</p>
+              <p class="font-body text-body-sm text-on-surface-variant">${l.company}</p>
+            </td>
+            <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-on-surface-variant">${l.email}</td>
+            <td class="px-gutter-lg py-gutter-md font-mono text-mono-code text-primary tabular-nums">${l.score}/100</td>
+            <td class="px-gutter-lg py-gutter-md">
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full font-label text-label-md ${statusBadgeClass(l.status)}">${l.status}</span>
+            </td>
+            <td class="px-gutter-lg py-gutter-md text-right">
+              <button type="button" onclick="openDrawer(${l.id})" class="font-label text-label-lg text-primary hover:underline">Inspecionar</button>
+            </td>
+          </tr>
+        `).join('');
+      }
+      updateKpis();
+    }
+
+    function toggleSort() {
+      sortDesc = !sortDesc;
+      document.getElementById('sortLabel').textContent = sortDesc ? 'Ordenar: Maior Score' : 'Ordenar: Menor Score';
+      renderLeads();
+    }
+
+    function openDrawer(id) {
+      const lead = leads.find(l => l.id === id);
+      if (!lead) return;
+      activeLeadId = id;
+      document.getElementById('drawerName').textContent = lead.name;
+      document.getElementById('drawerCompany').textContent = lead.company + ' • ' + lead.email;
+      document.getElementById('drawerScore').textContent = lead.score + '/100';
+      document.getElementById('drawerStatusSelect').value = lead.status;
+      document.getElementById('drawerNotes').textContent = lead.notes;
+      document.getElementById('leadDrawer').classList.remove('translate-x-full');
+      document.getElementById('leadDrawerBackdrop').classList.remove('hidden');
+    }
+
+    function closeDrawer() {
+      document.getElementById('leadDrawer').classList.add('translate-x-full');
+      document.getElementById('leadDrawerBackdrop').classList.add('hidden');
+    }
+
+    function updateLeadStatus(newStatus) {
+      const lead = leads.find(l => l.id === activeLeadId);
+      if (!lead) return;
+      lead.status = newStatus;
+      renderLeads();
+      showToast(`Status de ${lead.name} atualizado para "${newStatus}".`);
+    }
+
+    function addNewLead(e) {
+      e.preventDefault();
+      const name = document.getElementById('leadName').value.trim();
+      const company = document.getElementById('leadCompany').value.trim();
+      const email = document.getElementById('leadEmail').value.trim();
+      const status = document.getElementById('leadStatus').value;
+      const score = Math.floor(72 + Math.random() * 25);
+      leads.unshift({
+        id: Date.now(),
+        name,
+        company,
+        email,
+        score,
+        status,
+        notes: 'Lead cadastrado manualmente; qualificação inicial processada pela IA.'
+      });
+      e.target.reset();
+      document.getElementById('newLeadModal').close();
+      renderLeads();
+      showToast(`Lead ${name} adicionado com AI Score ${score}/100.`);
+    }
+
+    function triggerFollowUp() {
+      const lead = leads.find(l => l.id === activeLeadId);
+      closeDrawer();
+      showToast(`Follow-up automatizado enviado para ${lead ? lead.name : 'o contato'}.`);
+    }
+
+    function exportCsv() {
+      showToast(`Exportação concluída: ${leads.length} registros prontos em CSV.`);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+
+    renderLeads();
+  </script>
+
+
 </body></html>
